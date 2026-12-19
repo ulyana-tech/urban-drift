@@ -308,3 +308,27 @@ a.button:hover {
     transform: rotate(-5deg) translateY(-0.5em);
   }
 }
+
+.header__account {
+  width: 24px;
+  height: 32px;
+  position: relative;
+  flex: none;
+}
+.header__account::before, .header__account::after {
+  content: "";
+  position: absolute;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  inset: 5px 7px auto;
+  height: 10px;
+  box-sizing: border-box;
+}
+.header__account::after {
+  inset: 17px 3px auto;
+  border-radius: 12px 12px 2px 2px;
+}
+.header__account:hover {color: var(--lime)}
+@media(max-width: 940px) {
+  .header__account {display:none}
+}

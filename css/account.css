@@ -1,0 +1,76 @@
+.account {padding-block: min(7.5vw,96px)}
+.account [hidden] {display:none}
+.account .heading {margin-bottom:min(5vw,64px)}
+.account__layout {display:grid;grid-template-columns: 39.55% minmax(0,1fr);gap: min(3.125vw,40px)}
+.account__nav a {
+  display:flex;justify-content:space-between;align-items:center;
+  height:66px;padding-right:24px;
+  font-size:24px;font-weight:700;color:#c2c5ce;border-bottom:2px solid #444852
+}
+.account__nav a::after {content:"↗"}
+.account__nav a:is(:hover,[aria-current]) {color:var(--lime);border-color:currentColor}
+.account__panel {padding:36px;border-radius:24px;background:var(--panel);color:white;min-width:0}
+.account__button {
+  font:700 13px/1.2 Inter,sans-serif;
+  width:100%;height:50px;border:0;cursor:pointer;text-align:center
+}
+.account__button--outline {background:none;border:1px solid #c2c5ce;color:white;margin-top:14px}
+.account__button:hover {background:var(--pink);color:var(--ink)}
+.auth__field {position:relative;margin-bottom:16px;font:bold 13px/18px Inter;color:#c2c5ce}
+.auth__field input {
+  display:block;width:100%;margin-top:6px;padding:0 44px 0 14px;
+  height:46px;background:#141619;border:1px solid #444852;border-radius:12px;
+  color:white;font:500 14px Inter
+}
+.auth__field input::placeholder {color:#c2c5ce}
+.auth__field input:focus {outline:1px solid var(--lime)}
+.auth__field input[aria-invalid=true] {border-color:var(--pink);outline-color:var(--pink)}
+.auth__field small:not(:empty) {display:block;margin-top:6px;color:var(--pink);font:500 12px/16px Inter}
+.auth__eye {
+  position:absolute;right:2px;top:25px;width:44px;height:44px;border:0;cursor:pointer;
+  background:url(../assets/images/icons/eye.svg) center no-repeat
+}
+.auth__eye[aria-pressed=true]::after {content:"";display:block;width:26px;height:2px;background:#c2c5ce;transform:rotate(-42deg);margin:auto}
+.auth__field:last-of-type {margin-bottom:24px}
+.auth__switch {display:block;text-align:center;margin-top:20px;font:bold 13px/20px Inter}
+.auth__switch:hover {color:var(--lime)}
+.profile__data,.order__details {margin:0}
+.account dt,.order__date {color:#c2c5ce;font-size:13px}
+.account dd {margin:4px 0 18px;font-weight:bold;overflow-wrap:anywhere}
+.profile__data dd {font-size:24px;padding-bottom:12px;border-bottom:1px solid #444852}
+.account__message {text-align:center;padding-block:52px}
+.account__message h2 {font:900 34px/1.2 Inter;margin:26px auto 16px}
+.account__message p {color:#c2c5ce;margin-bottom:30px}
+.account__message .account__button {max-width:260px;margin-inline:auto}
+.account__message img,.account__star {display:grid;place-items:center;margin:auto;width:118px;height:118px}
+.account__star {background:url(../assets/images/decor/heading.svg) center/contain no-repeat;color:var(--ink);font:900 42px Inter}
+.order + .order {margin-top:18px}
+.order h2,.order__total,.order__item p {display:flex;justify-content:space-between;align-items:center}
+.order h2 {font-size:28px;font-weight:900}
+.order h2 b {border-radius:24px;background:var(--lime);color:var(--ink);padding:6px 12px;font-size:13px}
+.order__items,.order__details,.order__total {margin-top:18px;border-top:1px solid #444852;padding-top:18px}
+.order__items {display:flex;flex-wrap:wrap;gap:12px}
+.order__item {display:flex;align-items:center;gap:12px;font-size:15px}
+.order__item img {width:60px;height:78px;border-radius:12px;object-fit:cover}
+.order__item div {display:none;flex:1}
+.order--open .order__item {width:100%;min-height:88px}
+.order--open .order__item div {display:block}
+.order__item small {display:block;color:#c2c5ce;margin:4px 0 10px}
+.order__total {font-size:18px;font-weight:bold;margin-bottom:24px}
+.order__total strong {color:var(--lime)}
+@media(max-width:760px) {
+  .account {width:calc(100% - 36px);max-width:560px;padding-block:28px 54px}
+  .account .heading {font:400 min(11.3vw,44px)/51px Anton;justify-content:space-between;margin-bottom:18px}
+  .account .heading__label {display:block;margin:0;background:var(--pink);color:var(--ink);transform:none;font:700 10px/26px Inter;padding:0 12px;text-align:center;min-width:min(28vw,109px)}
+  .account .heading__label::before,.account__nav a::after {display:none}
+  .account__layout {grid-template-columns:100%;gap:16px}
+  .account__nav {display:flex}
+  .account__nav a {width:50%;height:48px;justify-content:center;padding:0;font-size:15px}
+  .account__panel {padding:20px 16px 22px;border-radius:20px}
+  .account__message {padding-block:36px}
+  .account__message img,.account__star {width:90px;height:90px;font-size:34px}
+  .account__message h2,.order h2 {font-size:21px}
+  .account__message p {font-size:14px}
+  .account__message .account__button {max-width:none}
+  .profile__data dd {font-size:19px}
+}

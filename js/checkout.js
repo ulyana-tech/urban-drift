@@ -1,6 +1,14 @@
 "use strict";
 
 (() => {
+  const store = sessionStorage;
+  function needsLogin() {
+    if (store.udEmail) return false;
+    store.udNext = "checkout.html" + location.hash;
+    location.replace("checkout-auth.html");
+    return true;
+  }
+  if (location.pathname.endsWith("/checkout.html") && needsLogin()) return;
   const form = document.querySelector("#order-form");
   const fields = Array.from(form.querySelectorAll(".recipient input"));
   const phone = form.querySelector('[type="tel"]');
@@ -90,8 +98,27 @@
       first.scrollIntoView({ block: "center" });
       return;
     }
-    status.textContent = "Данные проверены. Это учебный режим — заказ не отправлен, деньги не списаны.";
-    status.scrollIntoView({ block: "nearest" });
+    if (needsLogin()) return;
+    const users = JSON.parse(store.udUsers);
+    const items = Array.from(document.querySelectorAll(".line"))
+      .filter(row => row.getClientRects().length)
+      .map(row => [
+        row.querySelector("img").src.split("/").pop(),
+        row.querySelector("h2").textContent.trim(),
+        row.querySelector(".line__desc p").textContent.split("·")[0].replace("Цвет:", "").trim(),
+        row.querySelector("select").value,
+        Number(row.querySelector(".stepper input:checked").value),
+        Number(getComputedStyle(row).getPropertyValue("--unit"))
+      ]);
+    if (!items.length) return;
+    const number = Number(store.udNumber || 1048) + 1;
+    store.udNumber = number;
+    users[store.udEmail].orders.unshift({
+      number, items, date: new Date().toLocaleDateString("ru-RU"),
+      recipient: fields[0].value.trim(), address: fields[3].value.trim()
+    });
+    store.udUsers = JSON.stringify(users);
+    location.replace("success.html");
   });
 
   document.querySelector(".review__pay").disabled = false;

@@ -1,0 +1,150 @@
+<!doctype html>
+
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Личный кабинет — Urban Drift</title>
+    <link href="assets/images/icons/mark.svg" rel="icon" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/currency.css" rel="stylesheet" />
+    <script defer src="js/currency.js"></script>
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/account.css" rel="stylesheet" />
+    <script defer src="js/account.js"></script>
+  </head>
+  <body>
+    <header class="header" id="top">
+      <a class="logo" aria-label="Urban Drift — Главная" href="index.html"><span class="logo__mark">UD</span> URBAN DRIFT</a>
+      <nav aria-label="Основная навигация" class="header__nav">
+        <a href="catalog.html">КАТАЛОГ</a> <a href="index.html#about">О НАС</a>
+        <a href="index.html#delivery">ДОСТАВКА</a>
+        <a href="contacts.html">КОНТАКТЫ</a>
+      </nav>
+      <div class="header__actions">
+        <a class="header__account" aria-label="Личный кабинет" href="account.html"></a>
+        <a aria-label="Поиск" class="header__search" href="catalog.html#search">ПОИСК</a>
+        <a class="header__cart button" href="cart.html">КОРЗИНА · <span>3</span></a>
+        <a aria-label="Открыть меню" class="header__toggle" aria-controls="menu" href="#menu"></a>
+      </div>
+      <nav aria-label="Мобильное меню" class="menu" id="menu">
+        <a aria-label="Закрыть меню" class="menu__close" href="#top">×</a>
+        <a href="account.html">ЛИЧНЫЙ КАБИНЕТ</a>
+        <a href="catalog.html">КАТАЛОГ</a> <a href="index.html#about">О НАС</a>
+        <a href="index.html#delivery">ДОСТАВКА</a>
+        <a href="contacts.html">КОНТАКТЫ</a>
+      </nav>
+    </header>
+    <main class="account wrap">
+      <h1 class="heading">ACCOUNT <span class="heading__label heading__label--violet">MEMBERS ONLY</span></h1>
+      <div class="account__layout">
+      <nav class="account__nav" aria-label="Личный кабинет">
+        <a href="#login">Вход</a><a href="#register">Регистрация</a>
+        <a href="#profile">Мой профиль</a><a href="#orders">Мои заказы</a>
+      </nav>
+      <form class="account__panel" id="login" novalidate hidden method="post">
+        <div class="auth__field">
+          <label for="login-email">Электронная почта</label>
+          <input required id="login-email" name="email" type="email" autocomplete="email" placeholder="name@mail.ru" aria-describedby="login-email-error">
+          <small id="login-email-error" aria-live="polite"></small>
+        </div>
+        <div class="auth__field">
+          <label for="login-password">Пароль</label>
+          <input required id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Введи пароль" aria-describedby="login-password-error">
+          <button class="auth__eye" type="button" aria-controls="login-password" aria-label="Показать пароль" aria-pressed="false"></button><small id="login-password-error" aria-live="polite"></small>
+        </div>
+<button class="button account__button">ВОЙТИ</button><a class="auth__switch" href="#register">Нет аккаунта?　Зарегистрироваться</a></form>
+      <form class="account__panel" id="register" novalidate hidden method="post">
+        <div class="auth__field">
+          <label for="register-first">Имя</label>
+          <input required id="register-first" name="first" type="text" autocomplete="given-name" placeholder="Введи имя" aria-describedby="register-first-error">
+          <small id="register-first-error" aria-live="polite"></small>
+        </div>
+        <div class="auth__field">
+          <label for="register-last">Фамилия</label>
+          <input required id="register-last" name="last" type="text" autocomplete="family-name" placeholder="Введи фамилию" aria-describedby="register-last-error">
+          <small id="register-last-error" aria-live="polite"></small>
+        </div>
+        <div class="auth__field">
+          <label for="register-email">Электронная почта</label>
+          <input required id="register-email" name="email" type="email" autocomplete="email" placeholder="name@mail.ru" aria-describedby="register-email-error">
+          <small id="register-email-error" aria-live="polite"></small>
+        </div>
+        <div class="auth__field">
+          <label for="register-password">Пароль</label>
+          <input required id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Введи пароль" aria-describedby="register-password-error">
+          <button class="auth__eye" type="button" aria-controls="register-password" aria-label="Показать пароль" aria-pressed="false"></button><small id="register-password-error" aria-live="polite"></small>
+        </div>
+        <div class="auth__field">
+          <label for="register-repeat">Повтор пароля</label>
+          <input required id="register-repeat" name="repeat" type="password" autocomplete="new-password" placeholder="Повтори пароль" aria-describedby="register-repeat-error">
+          <button class="auth__eye" type="button" aria-controls="register-repeat" aria-label="Показать пароль" aria-pressed="false"></button><small id="register-repeat-error" aria-live="polite"></small>
+        </div>
+<button class="button account__button">ЗАРЕГИСТРИРОВАТЬСЯ</button><a class="auth__switch" href="#login">Уже есть аккаунт?　Войти</a></form>
+      <section id="profile" class="account__panel" hidden>
+        <dl class="profile__data">
+          <dt>Имя и фамилия</dt><dd id="full-name"></dd>
+          <dt>Электронная почта</dt><dd id="email"></dd>
+          <dt>Дата регистрации</dt><dd id="date"></dd>
+        </dl>
+        <a href="#orders" class="button account__button">МОИ ЗАКАЗЫ　↗</a>
+        <button id="logout" class="button account__button account__button--outline">ВЫЙТИ ИЗ АККАУНТА</button>
+      </section>
+      <section id="orders" hidden>
+        <div class="account__panel account__message" id="empty">
+          <img src="assets/images/icons/sad.svg" alt="">
+          <h2>Заказов пока нет</h2>
+          <p>Выбери вещи в каталоге, чтобы сделать первый заказ.</p>
+          <a class="button account__button" href="catalog.html">ПЕРЕЙТИ В КАТАЛОГ　↗</a>
+        </div>
+      </section>
+      </div>
+      <template id="order">
+        <article class="account__panel order">
+          <h2><span></span><b>В обработке</b></h2>
+          <p class="order__date"></p>
+          <div class="order__items"></div>
+          <dl class="order__details" hidden></dl>
+          <p class="order__total">ИТОГО <strong></strong></p>
+          <button class="button account__button account__button--outline" aria-expanded="false">ПОДРОБНЕЕ　↓</button>
+        </article>
+      </template>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <nav class="footer__top" aria-label="Разделы сайта">
+          <p class="footer__intro">Городская одежда для движения. Дропы ограниченными сериями.</p>
+          <div class="footer__column">
+            <h3>МАГАЗИН</h3>
+            <a href="catalog.html#hoodies">Худи</a>
+            <a href="catalog.html#pants">Брюки и джинсы</a>
+            <a href="catalog.html#outerwear">Верхняя одежда</a>
+            <a href="catalog.html#shirts">Футболки</a>
+          </div>
+          <div class="footer__column">
+            <h3>КОМПАНИЯ</h3>
+            <a href="index.html#about">О нас</a>
+            <a href="index.html#delivery">Доставка</a>
+            <a href="index.html#faq">FAQ</a>
+            <a href="contacts.html">Контакты</a>
+          </div>
+          <div class="footer__column">
+            <h3>ПОМОЩЬ</h3>
+            <a href="products/product.html#sizes">Размерная сетка</a>
+            <a href="index.html#faq">Уход за вещами</a>
+            <a href="index.html#delivery">Возврат и обмен</a>
+            <span>Политика конфиденциальности</span>
+          </div>
+        </nav>
+        <div class="footer__help mobile">
+          <a href="products/product.html#sizes">Размерная сетка</a>　·　<a href="index.html#delivery">Возврат и обмен</a>
+        </div>
+        <p class="footer__brand">URBAN DRIFT</p>
+        <div class="footer__bottom">
+          <p>© 2026 URBAN DRIFT<span class="desktop">. Все права защищены.</span></p>
+          <span class="desktop">VK　·　Telegram　·　Instagram</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
