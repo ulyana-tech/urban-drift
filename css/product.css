@@ -946,3 +946,10 @@
     font-size: clamp(21px, 6.45vw, 28px);
   }
 }
+
+/* Подбор размера остаётся в отдельной секции под карточкой. */
+.purchase a[href="#sizes"],
+.purchase a[href="#finder"],
+.purchase a[href="#size-guide"] {
+  display: none;
+}

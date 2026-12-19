@@ -1,0 +1,142 @@
+diff --git a/css/product.css b/css/product.css
+index cffaff6..d20e11f 100644
+--- a/css/product.css
++++ b/css/product.css
+@@ -422,7 +422,7 @@
+     700 13px/17px Inter,
+     sans-serif;
+ }
+-.finder select {
++.finder input {
+   appearance: none;
+   padding: 0 16px;
+   border: none;
+@@ -433,7 +433,8 @@
+     500 16px Inter,
+     sans-serif;
+   height: 52px;
+-  cursor: pointer;
++  min-width: 0;
++  width: 100%;
+ }
+ .finder__button {
+   height: 51px;
+@@ -450,26 +451,27 @@
+   border-radius: 24px;
+   padding: 12px 16px;
+ }
+-.finder__button {
+-  cursor: pointer;
+-  list-style: none;
++.finder__error {
++  color: #ffacb9;
++  font-weight: 500;
+ }
+-.finder__button::-webkit-details-marker {
++.finder__error:empty,
++.finder output:empty {
+   display: none;
+ }
+-.finder output {
+-  display: block;
+-  margin-top: 16px;
++.finder input[aria-invalid="true"] {
++  box-shadow: inset 0 0 0 2px #ffacb9;
+ }
+-.finder b {
+-  display: none;
++.finder input:focus-visible {
++  outline: 2px solid var(--lime);
++  outline-offset: 3px;
++}
++.chart__selected {
++  background: var(--lime);
++  color: var(--ink);
+ }
+-.finder:not(:has(.finder__range-1:checked, .finder__range-2:checked, .finder__range-3:checked)) b:first-child,
+-.finder:has(.finder__range-1:checked):not(:has(.finder__range-2:checked, .finder__range-3:checked))
+-  b:nth-child(2),
+-.finder:has(.finder__range-2:checked):not(:has(.finder__range-3:checked)) b:nth-child(3),
+-.finder:has(.finder__range-3:checked) b:last-child {
+-  display: inline;
++.gallery__main {
++  touch-action: pan-y pinch-zoom;
+ }
+ /* Рекомендации */
+ .related {
+@@ -875,7 +877,7 @@
+       bold 13px/18px Inter,
+       sans-serif;
+   }
+-  .finder select {
++  .finder input {
+     height: 45px;
+     font-size: 14px;
+     padding: 0 12px;
+diff --git b/js/product.js b/js/product.js
+new file mode 100644
+index 0000000..d54b027
+--- /dev/null
++++ b/js/product.js
+@@ -0,0 +1,92 @@
++"use strict";
++
++// Берём границы размеров из таблицы открытого товара.
++const form = document.querySelector(".finder");
++const result = form.querySelector("output");
++const rows = Array.from(document.querySelectorAll(".chart tbody tr"));
++const fields = Array.from(form.querySelectorAll("input"));
++
++function readRange(cell) {
++  return cell.textContent.trim().split("–").map(Number);
++}
++
++fields.forEach((field, index) => {
++  const [min] = readRange(rows[0].cells[index + 1]);
++  const [, max] = readRange(rows[rows.length - 1].cells[index + 1]);
++  field.placeholder = min + "–" + max;
++  field.dataset.min = min;
++  field.dataset.max = max;
++});
++
++function showError(field, message) {
++  field.nextElementSibling.textContent = message;
++  field.setAttribute("aria-invalid", String(Boolean(message)));
++}
++
++function readMeasurement(field) {
++  const text = field.value.trim().replace(",", ".");
++  const value = Number(text);
++  const { min, max } = field.dataset;
++  let error = "";
++  if (!text) error = "Укажите обхват в сантиметрах.";
++  else if (!/^\d+([.]\d+)?$/.test(text)) error = "Введите число, например 90 или 90,5.";
++  else if (value < Number(min) || value > Number(max)) {
++    error = "В таблице есть значения от " + min + " до " + max + " см.";
++  }
++  showError(field, error);
++  return error ? null : value;
++}
++
++function clearRecommendation() {
++  result.textContent = "";
++  rows.forEach((row) => row.classList.remove("chart__selected"));
++}
++
++form.addEventListener("input", (event) => {
++  showError(event.target, "");
++  clearRecommendation();
++});
++
++form.addEventListener("submit", (event) => {
++  event.preventDefault();
++  clearRecommendation();
++  const measurements = fields.map(readMeasurement);
++  if (measurements.includes(null)) {
++    fields[measurements.indexOf(null)].focus();
++    return;
++  }
++
++  // Если мерки попали в разные строки или между ними, берём больший размер.
++  const match = rows.find((row) => measurements.every((value, index) => {
++    const [, upperLimi

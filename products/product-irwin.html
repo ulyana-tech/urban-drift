@@ -10,7 +10,7 @@
     <link href="../css/cards.css" rel="stylesheet" />
     <link href="../css/prices.css" rel="stylesheet" />
     <link href="../css/responsive.css" rel="stylesheet" />
-    <link href="../css/product.css" rel="stylesheet" />
+    <link href="../css/product.css?v=2" rel="stylesheet" />
     <script defer src="../js/product.js"></script>
   </head>
   <body>
@@ -136,35 +136,35 @@
         <div class="chart">
           <table>
             <caption>
-              Таблица соответствия, см
+              Учебная сетка, см
             </caption>
             <thead>
               <tr>
                 <th>Размер</th>
-                <th><span class="desktop">Обхват груди</span><span class="mobile">Грудь</span></th>
                 <th><span class="desktop">Обхват талии</span><span class="mobile">Талия</span></th>
+                <th><span class="desktop">Обхват бёдер</span><span class="mobile">Бёдра</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">XS/S</th>
-                <td>88–94</td>
                 <td>70–76</td>
+                <td>90–96</td>
               </tr>
               <tr>
                 <th scope="row">M</th>
-                <td>96–102</td>
                 <td>78–84</td>
+                <td>98–104</td>
               </tr>
               <tr>
                 <th scope="row">L</th>
-                <td>104–110</td>
                 <td>86–92</td>
+                <td>106–112</td>
               </tr>
               <tr>
                 <th scope="row">XL</th>
-                <td>112–118</td>
                 <td>94–100</td>
+                <td>114–120</td>
               </tr>
             </tbody>
           </table>
@@ -172,13 +172,13 @@
         </div>
         <form class="finder" novalidate aria-labelledby="finder-title">
           <h3 id="finder-title">ПОДОБРАТЬ РАЗМЕР</h3>
-          <label>Обхват груди, см
-            <input name="chest" inputmode="decimal" required aria-describedby="chest-error" />
-            <span class="finder__error" id="chest-error" aria-live="polite"></span>
-          </label>
           <label>Обхват талии, см
             <input name="waist" inputmode="decimal" required aria-describedby="waist-error" />
             <span class="finder__error" id="waist-error" aria-live="polite"></span>
+          </label>
+          <label>Обхват бёдер, см
+            <input name="hips" inputmode="decimal" required aria-describedby="hips-error" />
+            <span class="finder__error" id="hips-error" aria-live="polite"></span>
           </label>
           <button class="finder__button button" type="submit">ПОДОБРАТЬ</button>
           <output aria-live="polite"></output>

@@ -9,6 +9,7 @@
     <link href="css/style.css" rel="stylesheet" />
     <link href="css/responsive.css" rel="stylesheet" />
     <link href="css/contacts.css" rel="stylesheet" />
+    <script src="js/feedback.js" defer></script>
   </head>
   <body>
     <header class="header" id="top">
@@ -64,48 +65,35 @@
           <h2>СЛОГАН</h2>
           <p>Городская одежда для движения. Дропы ограниченными сериями.</p>
         </div>
-        <form
-          class="feedback"
-          id="feedback"
-          action="mailto:care@urbandrift.com"
-          method="post"
-          enctype="text/plain"
-          aria-labelledby="feedback-title"
-        >
+        <form class="feedback" id="feedback" aria-labelledby="feedback-title" novalidate>
           <h2 id="feedback-title">НАПИШИТЕ НАМ</h2>
-          <label class="feedback__field"
-            >Имя<input name="Имя" type="text" autocomplete="name" placeholder="Как к вам обращаться" required
-          /></label>
-          <label class="feedback__field"
-            >Email<input
-              name="Email"
-              type="email"
-              autocomplete="email"
-              placeholder="name@example.com"
-              aria-describedby="email-error"
-              required
-            />
-            <span class="feedback__error" id="email-error"
-              >Введите корректный email, например name@mail.ru</span
-            ></label
-          >
-          <label class="feedback__field feedback__field--wide"
-            ><span>Тема<span class="desktop"> обращения</span></span
-            ><input name="Тема" placeholder="Заказ, доставка, обмен" required
-          /></label>
-          <label class="feedback__field feedback__field--wide"
-            >Сообщение<textarea
-              name="Сообщение"
-              placeholder="Расскажите, чем мы можем помочь"
-              required
-            ></textarea>
+          <label class="feedback__field">Имя
+            <input name="name" autocomplete="name" placeholder="Как к вам обращаться" aria-describedby="name-error" required />
+            <span class="feedback__error" id="name-error"></span>
           </label>
-          <label class="feedback__consent"
-            ><input type="checkbox" required />Согласен на обработку персональных данных</label
-          >
-          <button class="button feedback__send" type="submit" title="Открыть письмо в почтовой программе">
-            ОТПРАВИТЬ СООБЩЕНИЕ
-          </button>
+          <label class="feedback__field">Email
+            <input name="email" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="email-error" required />
+            <span class="feedback__error" id="email-error"></span>
+          </label>
+          <label class="feedback__field feedback__field--wide">
+            <span>Тема<span class="desktop"> обращения</span></span>
+            <input name="subject" placeholder="Заказ, доставка, обмен" aria-describedby="subject-error" required />
+            <span class="feedback__error" id="subject-error"></span>
+          </label>
+          <label class="feedback__field feedback__field--wide">Сообщение
+            <textarea name="message" placeholder="Расскажите, чем мы можем помочь" aria-describedby="message-error" required></textarea>
+            <span class="feedback__error" id="message-error"></span>
+          </label>
+          <div class="feedback__field feedback__field--wide">
+            <label class="feedback__consent">
+              <input type="checkbox" name="consent" aria-describedby="consent-error" required />
+              Согласен на обработку персональных данных
+            </label>
+            <span class="feedback__error" id="consent-error"></span>
+          </div>
+          <button class="button feedback__send" type="submit" disabled>ПРОВЕРИТЬ СООБЩЕНИЕ</button>
+          <p class="feedback__status" role="status"></p>
+          <noscript>Для проверки формы включите JavaScript.</noscript>
         </form>
       </div>
       <ul class="networks" aria-label="Социальные сети">
