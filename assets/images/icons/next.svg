@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Arrow between steps" clip-path="url(#clip0_0_23)">
+<path id="Vector" d="M26 52C40.3594 52 52 40.3594 52 26C52 11.6406 40.3594 0 26 0C11.6406 0 0 11.6406 0 26C0 40.3594 11.6406 52 26 52Z" fill="#0A0A0B"/>
+<g id="Group">
+<path id="Vector_2" d="M15.6 26H36.4" stroke-width="3.46667" stroke-linecap="round" stroke-linejoin="round" stroke="#C6FF3D"/>
+<path id="Vector_3" d="M28.6 18.2L36.4 26L28.6 33.8" stroke-width="3.46667" stroke-linecap="round" stroke-linejoin="round" stroke="#C6FF3D"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_23">
+<rect width="52" height="52" fill="white"/>
+</clipPath>
+</defs>
+</svg>

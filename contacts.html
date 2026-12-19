@@ -1,0 +1,160 @@
+<!doctype html>
+
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Контакты — Urban Drift</title>
+    <link href="assets/images/icons/mark.svg" rel="icon" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/contacts.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="header" id="top">
+      <a class="logo" aria-label="Urban Drift — Главная" href="index.html"><span class="logo__mark">UD</span> URBAN DRIFT</a>
+      <nav aria-label="Основная навигация" class="header__nav">
+        <a href="catalog.html">КАТАЛОГ</a> <a href="index.html#about">О НАС</a>
+        <a href="index.html#delivery">ДОСТАВКА</a>
+        <a href="contacts.html" aria-current="page">КОНТАКТЫ</a>
+      </nav>
+      <div class="header__actions">
+        <button aria-label="Поиск" class="header__search" disabled type="button">ПОИСК</button>
+        <a class="header__cart button" href="cart.html">КОРЗИНА · 3</a>
+        <a aria-label="Открыть меню" class="header__toggle" aria-controls="menu" href="#menu"></a>
+      </div>
+      <nav aria-label="Мобильное меню" class="menu" id="menu">
+        <a aria-label="Закрыть меню" class="menu__close" href="#top">×</a>
+        <a href="catalog.html">КАТАЛОГ</a> <a href="index.html#about">О НАС</a>
+        <a href="index.html#delivery">ДОСТАВКА</a>
+        <a href="contacts.html" aria-current="page">КОНТАКТЫ</a>
+      </nav>
+    </header>
+
+    <main class="contacts wrap">
+      <h1 class="heading">CONTACTS <span class="heading__label heading__label--violet">WRITE · CALL · VISIT</span></h1>
+      <div class="contacts__layout">
+        <section class="showroom" aria-label="Контакты шоурума">
+          <div class="showroom__cards">
+            <a class="channel channel--phone" href="tel:+79990001122">
+              <h2><span class="desktop">PHONE</span><span class="mobile">ТЕЛЕФОН</span></h2>
+              <p>+7 (999) 000-11-22</p>
+            </a>
+            <a class="channel channel--email" href="mailto:care@urbandrift.com">
+              <h2>EMAIL</h2>
+              <p>care@urbandrift.com</p>
+            </a>
+            <a
+              class="channel channel--address"
+              href="https://yandex.ru/maps/?text=Нижний+Новгород%2C+проспект+Гагарина%2C+24"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <h2><span class="desktop">ADDRESS</span><span class="mobile">АДРЕС</span></h2>
+              <p>Нижний Новгород, проспект Гагарина, 24<span class="desktop">, шоурум URBAN DRIFT</span></p>
+            </a>
+          </div>
+          <div class="showroom__hours">
+            <h2>РЕЖИМ РАБОТЫ</h2>
+            <p>Пн–Пт<span class="desktop">:</span> 10:00–21:00</p>
+            <p>Сб–Вс<span class="desktop">:</span> 11:00–20:00</p>
+          </div>
+        </section>
+        <div class="contacts__slogan">
+          <h2>СЛОГАН</h2>
+          <p>Городская одежда для движения. Дропы ограниченными сериями.</p>
+        </div>
+        <form
+          class="feedback"
+          id="feedback"
+          action="mailto:care@urbandrift.com"
+          method="post"
+          enctype="text/plain"
+          aria-labelledby="feedback-title"
+        >
+          <h2 id="feedback-title">НАПИШИТЕ НАМ</h2>
+          <label class="feedback__field"
+            >Имя<input name="Имя" type="text" autocomplete="name" placeholder="Как к вам обращаться" required
+          /></label>
+          <label class="feedback__field"
+            >Email<input
+              name="Email"
+              type="email"
+              autocomplete="email"
+              placeholder="name@example.com"
+              aria-describedby="email-error"
+              required
+            />
+            <span class="feedback__error" id="email-error"
+              >Введите корректный email, например name@mail.ru</span
+            ></label
+          >
+          <label class="feedback__field feedback__field--wide"
+            ><span>Тема<span class="desktop"> обращения</span></span
+            ><input name="Тема" placeholder="Заказ, доставка, обмен" required
+          /></label>
+          <label class="feedback__field feedback__field--wide"
+            >Сообщение<textarea
+              name="Сообщение"
+              placeholder="Расскажите, чем мы можем помочь"
+              required
+            ></textarea>
+          </label>
+          <label class="feedback__consent"
+            ><input type="checkbox" required />Согласен на обработку персональных данных</label
+          >
+          <button class="button feedback__send" type="submit" title="Открыть письмо в почтовой программе">
+            ОТПРАВИТЬ СООБЩЕНИЕ
+          </button>
+        </form>
+      </div>
+      <ul class="networks" aria-label="Социальные сети">
+        <li class="networks__item"><span aria-hidden="true">VK</span>VKONTAKTE</li>
+        <li class="networks__item">
+          <span aria-hidden="true"><img src="assets/images/icons/telegram.svg" alt="" /></span>TELEGRAM
+        </li>
+        <li class="networks__item">
+          <span aria-hidden="true"><img src="assets/images/icons/instagram.svg" alt="" /></span>INSTAGRAM
+        </li>
+      </ul>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <nav class="footer__top" aria-label="Разделы сайта">
+          <p class="footer__intro">Городская одежда для движения. Дропы ограниченными сериями.</p>
+          <div class="footer__column">
+            <h3>МАГАЗИН</h3>
+            <a href="catalog.html#hoodies">Худи</a>
+            <a href="catalog.html#pants">Брюки и джинсы</a>
+            <a href="catalog.html#outerwear">Верхняя одежда</a>
+            <a href="catalog.html#shirts">Футболки</a>
+          </div>
+          <div class="footer__column">
+            <h3>КОМПАНИЯ</h3>
+            <a href="index.html#about">О нас</a>
+            <a href="index.html#delivery">Доставка</a>
+            <a href="index.html#faq">FAQ</a>
+            <a href="contacts.html">Контакты</a>
+          </div>
+          <div class="footer__column">
+            <h3>ПОМОЩЬ</h3>
+            <a href="products/product.html#sizes">Размерная сетка</a>
+            <a href="index.html#faq">Уход за вещами</a>
+            <a href="index.html#delivery">Возврат и обмен</a>
+            <span>Политика конфиденциальности</span>
+          </div>
+        </nav>
+        <div class="footer__help mobile">
+          <a href="products/product.html#sizes">Размерная сетка</a>　·　<a href="index.html#delivery"
+            >Возврат и обмен</a
+          >
+        </div>
+        <p class="footer__brand">URBAN DRIFT</p>
+        <div class="footer__bottom">
+          <p>© 2026 URBAN DRIFT<span class="desktop">. Все права защищены.</span></p>
+          <span class="desktop">VK　·　Telegram　·　Instagram</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

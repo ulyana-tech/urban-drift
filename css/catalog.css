@@ -1,0 +1,281 @@
+/* Подложки для фотографий каталога */
+#owners {
+  --photo: #f5f5f5;
+}
+#cargo {
+  --photo: #f3f3f5;
+}
+#fleece {
+  --photo: #e1e2e4;
+}
+#starblazer {
+  --photo: #e0e4e7;
+}
+#taji {
+  --photo: #e4e6e5;
+}
+#ultra {
+  --photo: #e7e9e9;
+}
+#firebird {
+  --photo: #ede9e8;
+}
+#script {
+  --photo: #e3e1e2;
+}
+#denim {
+  --photo: #e8e8e8;
+}
+#reflect {
+  --photo: #ede9e8;
+}
+#irwin {
+  --photo: #e6e5e2;
+}
+#track {
+  --photo: #e7e6e4;
+}
+#cable {
+  --photo: #f5f5f5;
+}
+#forest {
+  --photo: #f5f5f5;
+}
+#stone {
+  --photo: #f5f5f5;
+}
+.listing {
+  padding-block: var(--gap) min(14.375vw, 184px);
+  display: grid;
+  gap: min(3.75vw, 48px);
+  grid-template-columns: minmax(0, 1fr);
+  overflow: visible;
+}
+
+.listing__tools,
+.filters,
+.sorting,
+.filters__link,
+.listing__toggle {
+  display: flex;
+  align-items: center;
+}
+.listing__tools {
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font:
+    800 13px/17px Onest,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+.filters {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filters__link,
+.sorting,
+.listing__toggle {
+  border-radius: 40px;
+  justify-content: center;
+  padding: 13px 22px;
+}
+.filters__link {
+  background: #1c1f25;
+  scroll-margin-top: 320px;
+}
+.filters__link:hover {
+  box-shadow: inset 0 0 0 1px var(--lime);
+}
+.filters__link:target,
+.filters:not(:has(:target)) #all {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--lime);
+}
+.sorting,
+.listing__toggle {
+  border: 2px solid var(--lime);
+  color: var(--lime);
+  cursor: pointer;
+}
+.sorting__select {
+  margin-left: 5px;
+  appearance: none;
+  field-sizing: content;
+  background: var(--ink);
+  color: inherit;
+  text-transform: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.sorting:hover,
+.listing__toggle:hover {
+  box-shadow: 0 0 0 2px var(--lime);
+}
+.listing__more {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.listing__toggle {
+  position: relative;
+  width: 222px;
+  height: 54px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font:
+    800 14px/18px Onest,
+    sans-serif;
+}
+.listing__check {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.listing__toggle:has(:focus-visible) {
+  outline: 3px solid var(--pink);
+  outline-offset: 4px;
+}
+.listing__count {
+  font-size: 13px;
+  line-height: 16px;
+  color: #b8bbc2;
+}
+.listing__grid .product--extra .product__price {
+  font-size: 1.4cqw;
+}
+.listing__grid .product:nth-child(n + 10) .product__tag {
+  background: var(--lime);
+  color: var(--ink);
+}
+/* Фильтр открывается и по прямой ссылке с главной */
+.listing:has(#hoodies:target) .product:not(.product--hoodies),
+.listing:has(#pants:target) .product:not(.product--pants),
+.listing:has(#outerwear:target) .product:not(.product--outerwear),
+.listing:has(#shirts:target) .product:not(.product--shirts),
+.listing:has(.filters__link:not(#all):target) .listing__more,
+.listing:not(:has(.filters__link:not(#all):target, :checked.listing__check)) .product--extra,
+.listing__more:not(:has(:checked)) span:last-child,
+.listing__more:has(:checked) span:first-of-type {
+  display: none;
+}
+.listing:has([value="asc"]:checked) .product:not(.product--extra) {
+  order: var(--unit);
+}
+.listing:has([value="desc"]:checked) .product:not(.product--extra) {
+  order: calc(-1 * var(--unit));
+}
+.listing__grid .product.product--extra {
+  order: 99999;
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  .listing__tools {
+    font-size: 12px;
+    letter-spacing: 0.6px;
+  }
+  .filters__link,
+  .sorting {
+    padding-inline: 14px;
+  }
+  .filters {
+    gap: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .listing {
+    padding: 28px 0;
+    gap: 18px;
+  }
+  .listing__tools {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    text-transform: none;
+    letter-spacing: 0;
+    font:
+      bold 12px/16px Inter,
+      sans-serif;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 6px;
+  }
+  .filters__link {
+    background: none;
+    border: 1px solid white;
+    padding: 11px 14px;
+    scroll-margin-top: 170px;
+  }
+  .filters__link:nth-child(-n + 2),
+  #shirts {
+    width: fit-content;
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  #hoodies {
+    margin-left: 57px;
+  }
+  #shirts {
+    margin-left: 124px;
+  }
+  #pants,
+  #outerwear {
+    font-size: 11px;
+    line-height: 15px;
+    padding-inline: 4px;
+  }
+  .sorting {
+    border: 0;
+    padding: 0;
+    font:
+      500 13px/18px Inter,
+      sans-serif;
+    color: #b8bbc2;
+  }
+  .sorting:hover {
+    box-shadow: none;
+  }
+  .sorting::after {
+    content: "↓";
+    margin-left: 10px;
+    color: white;
+  }
+  .sorting__select {
+    margin-left: auto;
+    color: white;
+    font-weight: 700;
+    text-align: right;
+  }
+  .listing__grid {
+    padding: 0;
+  }
+  .listing__grid .product--extra .product__price {
+    font-size: 13px;
+  }
+  .listing__more {
+    gap: 18px;
+  }
+  .listing__toggle {
+    background: var(--lime);
+    color: var(--ink);
+    width: 100%;
+    height: 40px;
+    font:
+      bold 12px/16px Inter,
+      sans-serif;
+    letter-spacing: 0;
+  }
+  .listing__count {
+    font-size: 12px;
+  }
+}

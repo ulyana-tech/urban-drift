@@ -1,0 +1,119 @@
+.not-found {
+  background: var(--violet);
+  display: grid;
+  justify-items: center;
+  position: relative;
+}
+.not-found__art {
+  width: min(100%, 1280px);
+  aspect-ratio: 1280/720;
+  position: relative;
+  container-type: inline-size;
+  overflow: clip;
+}
+.not-found__art::before,
+.not-found__art::after {
+  content: "";
+  position: absolute;
+  background: center/100% 100% no-repeat;
+  transform: rotate(6.54deg);
+  width: 72%;
+  height: 80%;
+  left: 11.9%;
+  top: 7.1%;
+}
+.not-found__art::before {
+  background-image: url(../assets/images/decor/error-shadow.svg);
+  translate: 1.25cqw 1.25cqw;
+}
+.not-found__art::after {
+  background-image: url(../assets/images/decor/error-star.svg);
+}
+.not-found__code {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  color: var(--violet);
+  font:
+    400 21.5625cqw/0.9 Anton,
+    sans-serif;
+  text-shadow: 0.503cqw 0.575cqw var(--pink);
+  -webkit-text-stroke: 0.36cqw white;
+  paint-order: stroke fill;
+}
+.not-found__code span {
+  position: absolute;
+  top: 27.64%;
+  left: 29.844%;
+}
+.not-found__code span:last-child {
+  left: 59.453%;
+}
+.not-found__code img {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 19.53%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+}
+.not-found__help {
+  position: absolute;
+  z-index: 2;
+  bottom: 5.42%;
+  padding: 10px 20px;
+  border-radius: 40px;
+  background: #0e0e11;
+  color: white;
+  font:
+    500 14px/21px Inter,
+    sans-serif;
+}
+.not-found__help:hover {
+  color: var(--lime);
+}
+.not-found + .footer {
+  background-color: var(--violet);
+}
+@media (max-width: 760px) {
+  .not-found__art {
+    width: min(100%, 500px);
+    aspect-ratio: 390/364;
+  }
+  .not-found__art::before,
+  .not-found__art::after {
+    width: 103.08%;
+    height: 69%;
+    left: -6.31%;
+    top: 22.55%;
+  }
+  .not-found__art::before {
+    translate: 1.795cqw 2.05cqw;
+  }
+  .not-found__code {
+    font-size: 29.444cqw;
+    text-shadow: 0.687cqw 0.785cqw var(--pink);
+    -webkit-text-stroke-width: 0.5cqw;
+  }
+  .not-found__code span {
+    top: 36.813%;
+    left: 21.282%;
+  }
+  .not-found__code span:last-child {
+    left: 64.103%;
+  }
+  .not-found__code img {
+    left: 50.31%;
+    top: 51.06%;
+    width: 24.616%;
+  }
+  .not-found__help {
+    position: relative;
+    margin: 24px 0;
+    bottom: auto;
+    font:
+      bold 11px/15px Inter,
+      sans-serif;
+    padding: 14px 12px;
+    background: var(--ink);
+  }
+}

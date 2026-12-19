@@ -1,0 +1,221 @@
+<!doctype html>
+
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Каталог одежды — Urban Drift</title>
+    <link href="assets/images/icons/mark.svg" rel="icon" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/cards.css" rel="stylesheet" />
+    <link href="css/prices.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/catalog.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="header" id="top">
+      <a class="logo" aria-label="Urban Drift — Главная" href="index.html"><span class="logo__mark">UD</span> URBAN DRIFT</a>
+      <nav aria-label="Основная навигация" class="header__nav">
+        <a aria-current="page" href="catalog.html">КАТАЛОГ</a> <a href="index.html#about">О НАС</a>
+        <a href="index.html#delivery">ДОСТАВКА</a>
+        <a href="contacts.html">КОНТАКТЫ</a>
+      </nav>
+      <div class="header__actions">
+        <button aria-label="Поиск" class="header__search" disabled type="button">ПОИСК</button>
+        <a class="header__cart button" href="cart.html">КОРЗИНА · 3</a>
+        <button type="button" class="header__toggle" aria-controls="menu" aria-label="Открыть меню" popovertarget="menu"></button>
+      </div>
+      <nav aria-label="Мобильное меню" class="menu" id="menu" popover>
+        <button type="button" class="menu__close" aria-label="Закрыть меню" popovertarget="menu">×</button>
+        <a aria-current="page" href="catalog.html">КАТАЛОГ</a> <a href="index.html#about">О НАС</a>
+        <a href="index.html#delivery">ДОСТАВКА</a>
+        <a href="contacts.html">КОНТАКТЫ</a>
+      </nav>
+    </header>
+    <main class="listing wrap">
+      <h1 class="heading">CATALOG <span class="heading__label heading__label--violet">DROP №03</span></h1>
+      <div class="listing__tools">
+        <nav aria-label="Категории" class="filters">
+          <a class="filters__link" href="#all" id="all">Все</a>
+          <a class="filters__link" href="#hoodies" id="hoodies">Худи</a>
+          <a class="filters__link" href="#pants" id="pants">Брюки и джинсы</a>
+          <a class="filters__link" href="#outerwear" id="outerwear">Верхняя одежда</a>
+          <a class="filters__link" href="#shirts" id="shirts">Футболки</a>
+        </nav>
+        <label class="sorting"
+          >Сортировка<span class="desktop">:</span>
+          <select aria-label="Сортировка" class="sorting__select">
+            <option value="popular">Популярные</option>
+            <option value="asc">Сначала дешевле</option>
+            <option value="desc">Сначала дороже</option>
+          </select>
+        </label>
+      </div>
+      <div class="listing__grid product-grid">
+        <article class="product product--hoodies" id="owners">
+          <img alt="Худи Owners Club" class="product__image" src="assets/images/products/owners.jpg" />
+          <span class="product__tag">ГРАФИТ</span>
+          <h2 class="product__name"><a class="product__link" href="products/product-owners.html">Худи Owners Club</a></h2>
+          <strong class="product__price">7 400 ₽</strong>
+          <a class="product__button button" href="cart.html#owners" aria-label="В корзину — Худи Owners Club">В КОРЗИНУ</a>
+        </article>
+        <article class="product product--pants" id="cargo">
+          <img alt="Брюки карго Carhartt WIP" class="product__image" src="assets/images/products/cargo.jpg" />
+          <span class="product__tag">КАРГО</span>
+          <h2 class="product__name">
+            <a class="product__link" href="products/product-cargo.html">Брюки карго Carhartt WIP</a>
+          </h2>
+          <strong class="product__price">6 900 ₽</strong>
+          <a class="product__button button" href="cart.html#cargo" aria-label="В корзину — Брюки карго Carhartt WIP">В КОРЗИНУ</a>
+        </article>
+        <article class="product product--outerwear" id="fleece">
+          <img alt="Флисовая куртка Sammee" class="product__image" src="assets/images/products/fleece.jpg" />
+          <span class="product__tag">БОРДО</span>
+          <h2 class="product__name">
+            <a class="product__link" href="products/product-fleece.html">Флисовая куртка Sammee</a>
+          </h2>
+          <strong class="product__price">11 800 ₽</strong>
+          <a class="product__button button" href="cart.html#fleece" aria-label="В корзину — Флисовая куртка Sammee">В КОРЗИНУ</a>
+        </article>
+        <article class="product product--hoodies" id="starblazer">
+          <img alt="Худи Starblazer" class="product__image" loading="lazy" src="assets/images/products/starblazer.jpg" />
+          <span class="product__tag">РОЗОВЫЙ</span>
+          <h2 class="product__name"><a class="product__link" href="products/product.html">Худи Starblazer</a></h2>
+          <strong class="product__price">6 400 ₽</strong>
+          <a class="product__button button" href="cart.html#starblazer" aria-label="В корзину — Худи Starblazer">В КОРЗИНУ</a>
+        </article>
+        <article class="product product--pants" id="taji">
+          <img alt="Широкие джинсы Taji" class="product__image" loading="lazy" src="assets/images/products/taji.jpg" />
+          <span class="product__tag">БЕЛЫЙ</span>
+          <h2 class="product__name"><a class="product__link" href="products/product-taji.html">Широкие джинсы Taji</a></h2>
+          <strong class="product__price">6 900 ₽</strong>
+          <a class="product__button button" href="cart.html#taji" aria-label="В корзину — Широкие джинсы Taji">В КОРЗИНУ</a>
+        </article>
+        <article class="product product--shirts" id="ultra">
+          <img alt="Футболка Ultra Unbothered" class="product__image" loading="lazy" src="assets/images/products/ultra.jpg" />
+          <span class="product__tag">ГОЛУБОЙ</span>
+          <h2 class="product__name">
+            <a class="product__link" href="products/product-ultra.html">Футболка Ultra Unbothered</a>
+          </h2>
+          <strong class="product__price">5 800 ₽</strong>
+          <a class="product__button button" href="cart.html#ultra" aria-label="В корзину — Футболка Ultra Unbothered">В КОРЗИНУ</a>
+        </article>
+        <article class="product product--outerwear" id="firebird">
+          <img alt="Олимпийка Firebird" class="product__image" loading="lazy" src="assets/images/products/firebird.jpg" />
+          <span class="product__tag">ADIDAS</span>
+          <h2 class="product__name">
+            <a class="product__link" href="products/product-firebird.html">Олимпийка Firebird</a>
+          </h2>
+          <strong class="product__price">7 900 ₽</strong>
+          <a class="product__button button" href="cart.html#firebird" aria-label="В корзину — Олимпийка Firebird">В КОРЗИНУ</a>
+        </article>
+        <article class="product product--shirts" id="script">
+          <img alt="Футболка Owners Club" class="product__image" loading="lazy" src="assets/images/products/script.jpg" />
+          <span class="product__tag">РОЗОВЫЙ</span>
+          <h2 class="product__name">
+            <a class="product__link" href="products/product-script.html">Футболка Owners Club</a>
+          </h2>
+          <strong class="product__price">4 800 ₽</strong>
+          <a class="product__button button" href="cart.html#script" aria-label="В корзину — Футболка Owners Club">В КОРЗИНУ</a>
+        </article>
+        <article class="product product--pants" id="denim">
+          <img alt="Джинсы Landon" class="product__image" loading="lazy" src="assets/images/products/denim.jpg" />
+          <span class="product__tag">ДЕНИМ</span>
+          <h2 class="product__name"><a class="product__link" href="products/product-denim.html">Джинсы Landon</a></h2>
+          <strong class="product__price">6 200 ₽</strong>
+          <a class="product__button button" href="cart.html#denim" aria-label="В корзину — Джинсы Landon">В КОРЗИНУ</a>
+        </article>
+        <article class="product product--shirts" id="reflect">
+          <img alt="Футболка Reflect" class="product__image" loading="lazy" src="assets/images/products/reflect.jpg" />
+          <span class="product__tag">ЧЁРНЫЙ</span>
+          <h2 class="product__name"><a class="product__link" href="products/product-reflect.html">Футболка Reflect</a></h2>
+          <strong class="product__price">4 200 ₽</strong>
+          <a class="product__button button" href="cart.html#reflect" aria-label="В корзину — Футболка Reflect">В КОРЗИНУ</a>
+        </article>
+        <article class="product product--pants" id="irwin">
+          <img alt="Шорты Irwin" class="product__image" loading="lazy" src="assets/images/products/irwin.jpg" />
+          <span class="product__tag">CARHARTT WIP</span>
+          <h2 class="product__name"><a class="product__link" href="products/product-irwin.html">Шорты Irwin</a></h2>
+          <strong class="product__price">3 500 ₽</strong>
+          <a class="product__button button" href="cart.html#irwin" aria-label="В корзину — Шорты Irwin">В КОРЗИНУ</a>
+        </article>
+        <article class="product product--pants" id="track">
+          <img alt="Брюки Classic Track" class="product__image" loading="lazy" src="assets/images/products/track.jpg" />
+          <span class="product__tag">ADIDAS</span>
+          <h2 class="product__name"><a class="product__link" href="products/product-track.html">Брюки Classic Track</a></h2>
+          <strong class="product__price">2 900 ₽</strong>
+          <a class="product__button button" href="cart.html#track" aria-label="В корзину — Брюки Classic Track">В КОРЗИНУ</a>
+        </article>
+        <article class="product product--outerwear product--extra" id="cable">
+          <img alt="Олимпийка Cable Taped" class="product__image" loading="lazy" src="assets/images/products/cable.jpg" />
+          <span class="product__tag">СИНИЙ</span>
+          <h2 class="product__name">
+            <a class="product__link" href="products/product-cable.html">Олимпийка Cable Taped</a>
+          </h2>
+          <strong class="product__price">Цена по запросу</strong>
+          <a class="product__button button" href="products/product-cable.html" aria-label="Подробнее — Олимпийка Cable Taped">ПОДРОБНЕЕ</a>
+        </article>
+        <article class="product product--outerwear product--extra" id="forest">
+          <img alt="Флис Forest Heavy" class="product__image" loading="lazy" src="assets/images/products/forest.jpg" />
+          <span class="product__tag">ЭКРЮ</span>
+          <h2 class="product__name"><a class="product__link" href="products/product-forest.html">Флис Forest Heavy</a></h2>
+          <strong class="product__price">Цена по запросу</strong>
+          <a class="product__button button" href="products/product-forest.html" aria-label="Подробнее — Флис Forest Heavy">ПОДРОБНЕЕ</a>
+        </article>
+        <article class="product product--outerwear product--extra" id="stone">
+          <img alt="Рубашка-куртка Stone Island" class="product__image" loading="lazy" src="assets/images/products/stone.jpg" />
+          <span class="product__tag">ХАКИ</span>
+          <h2 class="product__name">
+            <a class="product__link" href="products/product-stone.html">Рубашка-куртка Stone Island</a>
+          </h2>
+          <strong class="product__price">Цена по запросу</strong>
+          <a class="product__button button" href="products/product-stone.html" aria-label="Подробнее — Рубашка-куртка Stone Island">ПОДРОБНЕЕ</a>
+        </article>
+      </div>
+      <div class="listing__more">
+        <label class="listing__toggle"
+          ><input aria-label="Показать ещё три изделия" class="listing__check" type="checkbox" /><span
+            >Показать ещё</span
+          ><span>Свернуть</span></label
+        >
+        <p class="listing__count">Показано <span>12</span><span>15</span> из 15 изделий</p>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <nav class="footer__top" aria-label="Разделы сайта">
+          <p class="footer__intro">Городская одежда для движения. Дропы ограниченными сериями.</p>
+          <div class="footer__column">
+            <h3>МАГАЗИН</h3>
+            <a href="#hoodies">Худи</a>
+            <a href="#pants">Брюки и джинсы</a>
+            <a href="#outerwear">Верхняя одежда</a>
+            <a href="#shirts">Футболки</a>
+          </div>
+          <div class="footer__column">
+            <h3>КОМПАНИЯ</h3>
+            <a href="index.html#about">О нас</a>
+            <a href="index.html#delivery">Доставка</a>
+            <a href="index.html#faq">FAQ</a>
+            <a href="contacts.html">Контакты</a>
+          </div>
+          <div class="footer__column">
+            <h3>ПОМОЩЬ</h3>
+            <a href="products/product.html#sizes">Размерная сетка</a>
+            <a href="index.html#faq">Уход за вещами</a>
+            <a href="index.html#delivery">Возврат и обмен</a>
+            <span>Политика конфиденциальности</span>
+          </div>
+        </nav>
+        <div class="footer__help mobile">
+          <a href="products/product.html#sizes">Размерная сетка</a>　·　<a href="index.html#delivery">Возврат и обмен</a>
+        </div>
+        <p class="footer__brand">URBAN DRIFT</p>
+        <div class="footer__bottom">
+          <p>© 2026 URBAN DRIFT<span class="desktop">. Все права защищены.</span></p>
+          <span class="desktop">VK　·　Telegram　·　Instagram</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
