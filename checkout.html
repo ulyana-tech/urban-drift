@@ -13,6 +13,7 @@
     <link href="css/responsive.css" rel="stylesheet" />
     <link href="css/cart.css" rel="stylesheet" />
     <link rel="stylesheet" href="css/checkout.css" />
+    <script defer src="js/checkout.js"></script>
   </head>
   <body>
     <header class="header" id="top">
@@ -74,22 +75,30 @@
       </div>
       <h1 class="heading">CART <span class="heading__label heading__label--violet">YOUR WARDROBE</span></h1>
       <div class="basket__body">
-        <div class="checkout-fields">
+        <form class="checkout-fields" id="order-form" novalidate>
           <section class="recipient">
             <h2 class="checkout-fields__title">1. ДАННЫЕ ПОЛУЧАТЕЛЯ</h2>
             <label class="field field--wide"
               >Имя и фамилия<input type="text" autocomplete="name" placeholder="Александра Васильева"
-            /></label>
+                required aria-describedby="name-error" />
+              <small class="field__error" id="name-error" aria-live="polite"></small>
+            </label>
             <label class="field"
               >Телефон<input type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"
-            /></label>
+                required aria-describedby="tel-error" />
+              <small class="field__error" id="tel-error" aria-live="polite"></small>
+            </label>
             <label class="field"
               >Электронная почта<input type="email" autocomplete="email" placeholder="name@example.com"
-            /></label>
+                required aria-describedby="email-error" />
+              <small class="field__error" id="email-error" aria-live="polite"></small>
+            </label>
             <label class="field field--wide"
               ><span>Адрес доставки<span class="desktop"> (город, улица, дом, квартира)</span></span
               ><input type="text" autocomplete="street-address" placeholder="Город, улица, дом, квартира"
-            /></label>
+                required aria-describedby="street-address-error" />
+              <small class="field__error" id="street-address-error" aria-live="polite"></small>
+            </label>
             <p class="recipient__fitting">
               <span class="desktop">Опция примерки перед покупкой включена</span
               ><span class="mobile">✓　Примерка перед оплатой</span>
@@ -97,9 +106,9 @@
           </section>
           <section class="payment">
             <h2 class="checkout-fields__title" id="payment-title">2. СПОСОБ ОПЛАТЫ</h2>
-            <div class="payment__methods" role="radiogroup" aria-labelledby="payment-title">
+            <div class="payment__methods" role="radiogroup" aria-labelledby="payment-title" aria-describedby="method-error">
               <label
-                ><input name="method" type="radio" value="card" checked /><span
+                ><input name="method" type="radio" value="card" required checked /><span
                   >Оплата картой<small>Visa, MC, МИР</small></span
                 ></label
               >
@@ -114,6 +123,7 @@
                 ></label
               >
             </div>
+            <p class="field__error" id="method-error" role="alert"></p>
             <div class="card-demo" aria-label="Пример реквизитов карты, ввод недоступен">
               <h3>ДАННЫЕ КАРТЫ</h3>
               <div class="field field--wide">
@@ -143,7 +153,7 @@
               ><span>Демонстрационный режим</span>
             </div>
           </section>
-        </div>
+        </form>
         <div class="review">
           <div class="review__top">
             <h2>ВАШ ЗАКАЗ (<span class="amount"></span>)</h2>
@@ -760,10 +770,11 @@
               </div>
               <p>Включая НДС и фирменную упаковку Urban Drift</p>
             </div>
-            <button class="button review__pay" type="button" disabled>
+            <button class="button review__pay" type="submit" form="order-form" disabled>
               <span class="review__online">ОПЛАТИТЬ<span class="desktop"> ЗАКАЗ</span></span
               ><span class="review__later">ПОДТВЕРДИТЬ ЗАКАЗ</span> · <span class="money"></span>
             </button>
+            <p class="review__status" role="status"></p>
             <p class="review__terms">
               Нажимая кнопку <span class="review__online">«Оплатить»</span
               ><span class="review__later">«Подтвердить заказ»</span>, вы соглашаетесь с условиями

@@ -329,13 +329,11 @@ body:not(:has(.line:target, .line .checkout-anchor:target)) .route--default {
 .field input:focus-visible {
   outline: 2px solid var(--lime);
 }
-.field input:user-invalid {
+.field input[aria-invalid="true"] {
   border-color: var(--pink);
 }
 .recipient__fitting {
-  position: absolute;
-  right: 40px;
-  bottom: 92px;
+  grid-column: 1/-1;
   color: var(--lime);
   font-size: 11px;
   line-height: 22px;
@@ -752,4 +750,23 @@ body:not(:has(.line:target, .line .checkout-anchor:target)) .route--default {
 .basket:not(:has(.lines :checked:not(:default))) .local-checkout,
 .basket:has(.lines :checked:not(:default)) a[href^="checkout.html"] {
   display: none !important;
+}
+
+.field__error,
+.review__status {
+  font: 600 13px/18px Inter, sans-serif;
+  color: #ff9aa9;
+}
+.field__error:empty,
+.review__status:empty,
+.basket:not(.basket--checkout):not(:has(.checkout-anchor:target)) .review__status {
+  display: none;
+}
+.review__status {
+  order: 4;
+  margin-top: 12px;
+  color: var(--lime);
+}
+.recipient .field {
+  align-content: start;
 }
