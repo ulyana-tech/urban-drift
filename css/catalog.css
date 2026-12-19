@@ -88,8 +88,9 @@
 .filters__link:hover {
   box-shadow: inset 0 0 0 1px var(--lime);
 }
-.filters__link:target,
-.filters:not(:has(:target)) #all {
+.listing--interactive .filters__link[aria-current],
+.listing:not(.listing--interactive) .filters__link:target,
+.listing:not(.listing--interactive) .filters:not(:has(:target)) #all {
   background: var(--lime);
   color: var(--ink);
   border-color: var(--lime);
@@ -157,25 +158,73 @@
   background: var(--lime);
   color: var(--ink);
 }
-/* Фильтр открывается и по прямой ссылке с главной */
-.listing:has(#hoodies:target) .product:not(.product--hoodies),
-.listing:has(#pants:target) .product:not(.product--pants),
-.listing:has(#outerwear:target) .product:not(.product--outerwear),
-.listing:has(#shirts:target) .product:not(.product--shirts),
-.listing:has(.filters__link:not(#all):target) .listing__more,
-.listing:not(:has(.filters__link:not(#all):target, :checked.listing__check)) .product--extra,
+/* Без JavaScript остаются доступны категории и сортировка на CSS. */
+.listing:not(.listing--interactive):has(#hoodies:target) .product:not(.product--hoodies),
+.listing:not(.listing--interactive):has(#pants:target) .product:not(.product--pants),
+.listing:not(.listing--interactive):has(#outerwear:target) .product:not(.product--outerwear),
+.listing:not(.listing--interactive):has(#shirts:target) .product:not(.product--shirts),
+.listing:not(.listing--interactive):has(.filters__link:not(#all):target) .listing__more,
+.listing:not(.listing--interactive):not(:has(.filters__link:not(#all):target, :checked.listing__check)) .product--extra {
+  display: none;
+}
 .listing__more:not(:has(:checked)) span:last-child,
 .listing__more:has(:checked) span:first-of-type {
   display: none;
 }
-.listing:has([value="asc"]:checked) .product:not(.product--extra) {
+.listing:not(.listing--interactive):has([value="asc"]:checked) .product:not(.product--extra) {
   order: var(--unit);
 }
-.listing:has([value="desc"]:checked) .product:not(.product--extra) {
+.listing:not(.listing--interactive):has([value="desc"]:checked) .product:not(.product--extra) {
   order: calc(-1 * var(--unit));
 }
-.listing__grid .product.product--extra {
+.listing:not(.listing--interactive) .product.product--extra {
   order: 99999;
+}
+
+.listing [hidden] {
+  display: none;
+}
+.listing__search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  width: 100%;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.listing__query {
+  width: min(100%, 320px);
+  min-width: 0;
+  border: 1px solid #83858b;
+  border-radius: 40px;
+  background: #1c1f25;
+  color: white;
+  font: 400 16px/22px Onest, sans-serif;
+  padding: 10px 18px;
+}
+.listing__query::placeholder,
+.listing__results {
+  color: #c5c7ce;
+}
+.listing__reset {
+  color: var(--lime);
+  background: transparent;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  padding: 10px 0;
+}
+.listing__reset:hover {
+  text-decoration: underline;
+}
+.listing__results {
+  margin-left: auto;
+}
+@media (max-width: 760px) {
+  .listing__query {
+    width: 100%;
+  }
 }
 @media (min-width: 761px) and (max-width: 1150px) {
   .listing__tools {

@@ -11,6 +11,7 @@
     <link href="css/prices.css" rel="stylesheet" />
     <link href="css/responsive.css" rel="stylesheet" />
     <link href="css/catalog.css" rel="stylesheet" />
+    <script src="js/catalog.js" defer></script>
   </head>
   <body>
     <header class="header" id="top">
@@ -50,6 +51,11 @@
             <option value="desc">Сначала дороже</option>
           </select>
         </label>
+        <div class="listing__search" hidden>
+          <input class="listing__query" type="search" aria-label="Поиск по названию" placeholder="Поиск по названию" />
+          <button class="listing__reset" type="button">Сбросить</button>
+          <p class="listing__results" role="status"></p>
+        </div>
       </div>
       <div class="listing__grid product-grid">
         <article class="product product--hoodies" id="owners">
