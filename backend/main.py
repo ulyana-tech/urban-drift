@@ -50,6 +50,8 @@ async def security_headers(request: Request, call_next):
     response.headers["Referrer-Policy"] = "same-origin"
     if request.url.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
+    else:
+        response.headers["Cache-Control"] = "no-cache"
     return response
 
 
@@ -70,6 +72,7 @@ def product_card(row):
         "name": row["name"],
         "category": row["category"],
         "tag": row["tag"],
+        "color": row["color"],
         "price": row["price"],
         "image": row["image"],
         "is_hit": bool(row["is_hit"]),
@@ -91,7 +94,6 @@ def get_product(slug: str, db=Depends(get_db)):
     product = product_card(row)
     product.update(
         {
-            "color": row["color"],
             "old_price": row["old_price"],
             "description": row["description"],
             "care": row["care"],
