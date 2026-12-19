@@ -3,6 +3,7 @@
 Интернет-магазин уличной одежды. Сайт (HTML, CSS, JS) лежит в `frontend/`, сервер на FastAPI и база SQLite — в `backend/`.
 
 Макет дизайна : https://www.figma.com/design/UJd23uyelUoOeR9xZC24HN/main?t=MhNXpREB3kuPQHdQ-0
+
 Адрес сайта: https://urban-drift.onrender.com
 
 Тестовый аккаунт:
