@@ -72,4 +72,11 @@ renderCatalog();
 
 const searchButton = document.querySelector(".header__search");
 searchButton.disabled = false;
-searchButton.addEventListener("click", () => search.focus());
+function openSearch() {
+  search.focus({ preventScroll: true });
+  search.scrollIntoView({ block: "center" });
+  search.select();
+}
+
+searchButton.addEventListener("click", openSearch);
+if (location.hash === "#search") openSearch();

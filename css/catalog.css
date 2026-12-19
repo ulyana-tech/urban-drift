@@ -328,3 +328,8 @@
     font-size: 12px;
   }
 }
+
+.listing__query:focus {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
