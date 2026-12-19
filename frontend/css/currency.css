@@ -1,11 +1,18 @@
 .header .currency {
-  border: 1px solid #62666c;
-  border-radius: 20px;
-  padding: 6px 4px 6px 9px;
+  height: 40px;
+  padding: 0 14px 0 16px;
+  border: 2px solid var(--lime);
+  border-radius: 100px;
   color: var(--lime);
-  background: var(--ink);
-  font: 700 15px/1.2 Inter, sans-serif;
-  cursor: pointer;
+  font:
+    800 15px Onest,
+    sans-serif;
+  letter-spacing: 0;
+}
+.header .currency:hover,
+.header .currency[aria-expanded="true"] {
+  background: var(--lime);
+  color: var(--ink);
 }
 .currency:focus-visible {
   outline: 2px solid var(--lime);
@@ -38,27 +45,16 @@
     gap: 5px;
   }
   .header .currency {
-    padding: 5px 0 5px 4px;
+    padding: 0 9px 0 10px;
     font-size: 13px;
   }
   .header .header__cart {
     padding-inline: 6px;
   }
 }
-/* Браузер вычисляет выражение --sum из стилей корзины в рублях. */
-@property --rub-total {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-.money, .purchase__sum {
-  --rub-total: var(--sum);
-}
-body.currency-active .money::before,
-body.currency-active .purchase .purchase__sum::after {
-  content: none !important;
-}
-body.currency-active .purchase .purchase__buy .purchase__sum {
-  font-size: inherit !important;
-  letter-spacing: inherit !important;
+@media (max-width: 760px) {
+  .header .currency {
+    height: 34px;
+    font-size: 13px;
+  }
 }

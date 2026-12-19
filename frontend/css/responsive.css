@@ -60,6 +60,9 @@
     height: 62px;
     padding: 0 12px;
   }
+  main {
+    min-height: calc(100dvh - 62px);
+  }
   .logo {
     font-size: 13.4px;
     gap: 7px;
@@ -177,5 +180,24 @@
   }
   .logo {
     font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .menu__top {
+    height: 62px;
+    padding: 0 12px;
+  }
+  .menu__links {
+    padding: 12px 18px 28px;
+  }
+  .menu__cart {
+    margin-inline: 18px;
+    height: 48px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .menu__top {
+    padding-inline: 8px;
   }
 }
