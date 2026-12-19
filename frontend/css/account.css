@@ -74,3 +74,6 @@
   .account__message .account__button {max-width:none}
   .profile__data dd {font-size:19px}
 }
+#number {
+  margin-inline: 0.12em;
+}

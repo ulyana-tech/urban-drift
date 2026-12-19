@@ -8,10 +8,12 @@
     <link href="assets/images/icons/mark.svg" rel="icon" />
     <link href="css/style.css" rel="stylesheet" />
     <link href="css/currency.css" rel="stylesheet" />
-    <script defer src="js/currency.js"></script>
     <link href="css/cards.css" rel="stylesheet" />
     <link href="css/home.css" rel="stylesheet" />
     <link href="css/responsive.css" rel="stylesheet" />
+    <script defer src="js/currency.js"></script>
+    <script defer src="js/common.js"></script>
+    <script defer src="js/home.js"></script>
   </head>
   <body>
     <header class="header" id="top">
@@ -23,56 +25,27 @@
       <div class="header__actions">
         <a class="header__account" aria-label="Личный кабинет" href="account.html"></a>
         <a aria-label="Поиск" class="header__search" href="catalog.html#search">ПОИСК</a>
-        <a class="header__cart button" href="cart.html">КОРЗИНА · 3</a>
-        <a aria-label="Открыть меню" class="header__toggle" aria-controls="menu" href="#menu"></a>
+        <a class="header__cart button" href="cart.html">КОРЗИНА · <span class="cart-count">0</span></a>
+        <button type="button" class="header__toggle" aria-controls="menu" aria-label="Открыть меню" popovertarget="menu"></button>
       </div>
-      <nav aria-label="Мобильное меню" class="menu" id="menu">
-        <a aria-label="Закрыть меню" class="menu__close" href="#top">×</a>
-        <a href="account.html">ЛИЧНЫЙ КАБИНЕТ</a>
-        <a href="catalog.html">КАТАЛОГ</a> <a href="#about">О НАС</a> <a href="#delivery">ДОСТАВКА</a>
-        <a href="contacts.html">КОНТАКТЫ</a>
+      <nav aria-label="Мобильное меню" class="menu" id="menu" popover>
+        <div class="menu__top">
+          <a class="logo" aria-label="Urban Drift — Главная" href="index.html"><span class="logo__mark">UD</span> URBAN DRIFT</a>
+          <button type="button" class="menu__close" aria-label="Закрыть меню" popovertarget="menu" popovertargetaction="hide"></button>
+        </div>
+        <div class="menu__links">
+          <a href="catalog.html">Каталог</a>
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#delivery">Доставка</a>
+          <a href="contacts.html">Контакты</a>
+          <a href="account.html">Личный кабинет</a>
+        </div>
+        <a class="menu__cart button" href="cart.html">КОРЗИНА · <span class="cart-count">0</span></a>
       </nav>
     </header>
     <main>
       <section class="hero">
-        <div aria-hidden="true" class="strip strip--brand">
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-        </div>
+        <div aria-hidden="true" class="strip strip--brand" data-text="URBAN DRIFT" data-count="36"></div>
         <div class="hero__art">
           <h1 class="hero__title">URBAN <span>DRIFT</span></h1>
         </div>
@@ -84,44 +57,7 @@
           </p>
           <a class="hero__link button" href="catalog.html"><span class="mobile">В </span>КАТАЛОГ</a>
         </div>
-        <div aria-hidden="true" class="strip strip--brand">
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-          <span aria-hidden="true">URBAN DRIFT</span>
-        </div>
+        <div aria-hidden="true" class="strip strip--brand" data-text="URBAN DRIFT" data-count="36"></div>
       </section>
       <section class="about wrap" id="about">
         <h2 class="heading">
@@ -140,7 +76,7 @@
         </p>
         <ul class="stats">
           <li class="stats__item">
-            <b>15</b><span class="desktop">Моделей в дропе</span><span class="mobile">моделей</span>
+            <b id="models-count">15</b><span class="desktop">Моделей в дропе</span><span class="mobile">моделей</span>
           </li>
           <li class="stats__item">
             <b>№03</b><span class="desktop">Новая коллекция</span><span class="mobile">дроп</span>
@@ -151,97 +87,35 @@
         </ul>
       </section>
       <section class="hits" id="hits">
-        <h2 aria-label="ХИТ ПРОДАЖ" class="strip strip--hits">
-          <span aria-hidden="true">ХИТ ПРОДАЖ</span>
-          <span aria-hidden="true">ХИТ ПРОДАЖ</span>
-          <span aria-hidden="true">ХИТ ПРОДАЖ</span>
-          <span aria-hidden="true">ХИТ ПРОДАЖ</span>
-          <span aria-hidden="true">ХИТ ПРОДАЖ</span>
-          <span aria-hidden="true">ХИТ ПРОДАЖ</span>
-          <span aria-hidden="true">ХИТ ПРОДАЖ</span>
-          <span aria-hidden="true">ХИТ ПРОДАЖ</span>
-          <span aria-hidden="true">ХИТ ПРОДАЖ</span>
-        </h2>
-        <div class="hits__grid product-grid wrap">
-          <article class="product" id="owners">
-            <img alt="Худи Owners Club" class="product__image" loading="lazy" src="assets/images/products/owners.jpg" />
-            <span class="product__tag">ГРАФИТ</span>
-            <h3 class="product__name"><a class="product__link" href="products/product-owners.html">Худи Owners Club</a></h3>
-            <strong class="product__price">7 400 ₽</strong>
-            <a class="product__button button" href="cart.html#owners" aria-label="В корзину — Худи Owners Club">В КОРЗИНУ</a>
+        <h2 aria-label="ХИТ ПРОДАЖ" class="strip strip--hits" data-text="ХИТ ПРОДАЖ" data-count="9"></h2>
+        <div class="hits__grid product-grid wrap"></div>
+        <template id="product-card">
+          <article class="product">
+            <img alt="" class="product__image" loading="lazy" />
+            <span class="product__tag"></span>
+            <h3 class="product__name"><a class="product__link"></a></h3>
+            <strong class="product__price"></strong>
+            <button class="product__button button" type="button">В КОРЗИНУ</button>
           </article>
-          <article class="product" id="cargo">
-            <img alt="Брюки карго Carhartt WIP" class="product__image" loading="lazy" src="assets/images/products/cargo.jpg" />
-            <span class="product__tag">КАРГО</span>
-            <h3 class="product__name">
-              <a class="product__link" href="products/product-cargo.html">Брюки карго Carhartt WIP</a>
-            </h3>
-            <strong class="product__price">6 900 ₽</strong>
-            <a class="product__button button" href="cart.html#cargo" aria-label="В корзину — Брюки карго Carhartt WIP">В КОРЗИНУ</a>
-          </article>
-          <article class="product" id="fleece">
-            <img alt="Флисовая куртка Sammee" class="product__image" loading="lazy" src="assets/images/products/fleece.jpg" />
-            <span class="product__tag">БОРДО</span>
-            <h3 class="product__name">
-              <a class="product__link" href="products/product-fleece.html">Флисовая куртка Sammee</a>
-            </h3>
-            <strong class="product__price">11 800 ₽</strong>
-            <a class="product__button button" href="cart.html#fleece" aria-label="В корзину — Флисовая куртка Sammee">В КОРЗИНУ</a>
-          </article>
-          <article class="product" id="starblazer">
-            <img alt="Худи Starblazer" class="product__image" loading="lazy" src="assets/images/products/starblazer.jpg" />
-            <span class="product__tag">РОЗОВЫЙ</span>
-            <h3 class="product__name"><a class="product__link" href="products/product.html">Худи Starblazer</a></h3>
-            <strong class="product__price">6 400 ₽</strong>
-            <a class="product__button button" href="cart.html#starblazer" aria-label="В корзину — Худи Starblazer">В КОРЗИНУ</a>
-          </article>
-          <article class="product" id="firebird">
-            <img alt="Олимпийка Firebird" class="product__image" loading="lazy" src="assets/images/products/firebird.jpg" />
-            <span class="product__tag">ADIDAS</span>
-            <h3 class="product__name">
-              <a class="product__link" href="products/product-firebird.html">Олимпийка Firebird</a>
-            </h3>
-            <strong class="product__price">7 900 ₽</strong>
-            <a class="product__button button" href="cart.html#firebird" aria-label="В корзину — Олимпийка Firebird">В КОРЗИНУ</a>
-          </article>
-          <article class="product" id="ultra">
-            <img alt="Футболка Ultra Unbothered" class="product__image" loading="lazy" src="assets/images/products/ultra.jpg" />
-            <span class="product__tag">ГОЛУБОЙ</span>
-            <h3 class="product__name">
-              <a class="product__link" href="products/product-ultra.html">Футболка Ultra Unbothered</a>
-            </h3>
-            <strong class="product__price">5 800 ₽</strong>
-            <a class="product__button button" href="cart.html#ultra" aria-label="В корзину — Футболка Ultra Unbothered">В КОРЗИНУ</a>
-          </article>
-        </div>
+        </template>
       </section>
       <section class="catalog" id="catalog">
-        <h2 aria-label="КАТАЛОГ" class="strip strip--catalog">
-          <span aria-hidden="true">КАТАЛОГ</span>
-          <span aria-hidden="true">КАТАЛОГ</span>
-          <span aria-hidden="true">КАТАЛОГ</span>
-          <span aria-hidden="true">КАТАЛОГ</span>
-          <span aria-hidden="true">КАТАЛОГ</span>
-          <span aria-hidden="true">КАТАЛОГ</span>
-          <span aria-hidden="true">КАТАЛОГ</span>
-          <span aria-hidden="true">КАТАЛОГ</span>
-          <span aria-hidden="true">КАТАЛОГ</span>
-        </h2>
+        <h2 aria-label="КАТАЛОГ" class="strip strip--catalog" data-text="КАТАЛОГ" data-count="9"></h2>
         <div class="catalog__grid wrap">
           <a class="category" href="catalog.html#hoodies">
             <img alt="" class="category__image" loading="lazy" src="assets/images/products/owners-1.jpg" />
             <h3 class="category__title">Худи и футболки</h3>
-            <span class="category__price">от 4 200 ₽</span>
+            <span class="category__price" data-from="hoodies shirts"></span>
           </a>
           <a class="category" href="catalog.html#pants">
             <img alt="" class="category__image" loading="lazy" src="assets/images/products/denim.jpg" />
             <h3 class="category__title">Брюки и джинсы</h3>
-            <span class="category__price">от 2 900 ₽</span>
+            <span class="category__price" data-from="pants"></span>
           </a>
           <a class="category" href="catalog.html#outerwear">
             <img alt="" class="category__image" loading="lazy" src="assets/images/products/fleece-2.jpg" />
             <h3 class="category__title">Верхняя одежда</h3>
-            <span class="category__price">от 7 900 ₽</span>
+            <span class="category__price" data-from="outerwear"></span>
           </a>
         </div>
       </section>
@@ -325,14 +199,14 @@
           </div>
           <div class="footer__column">
             <h3>ПОМОЩЬ</h3>
-            <a href="products/product.html#sizes">Размерная сетка</a>
+            <a href="product.html?id=starblazer#sizes">Размерная сетка</a>
             <a href="#faq">Уход за вещами</a>
             <a href="#delivery">Возврат и обмен</a>
             <span>Политика конфиденциальности</span>
           </div>
         </nav>
         <div class="footer__help mobile">
-          <a href="products/product.html#sizes">Размерная сетка</a>　·　<a href="#delivery">Возврат и обмен</a>
+          <a href="product.html?id=starblazer#sizes">Размерная сетка</a>　·　<a href="#delivery">Возврат и обмен</a>
         </div>
         <p class="footer__brand">URBAN DRIFT</p>
         <div class="footer__bottom">

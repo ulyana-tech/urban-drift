@@ -128,7 +128,6 @@
 }
 /* Покупка */
 .purchase {
-  --sum: calc(var(--unit) * var(--qty, 1));
   position: relative;
   font-size: 14px;
   line-height: 22px;
@@ -209,22 +208,17 @@
   border-radius: 40px;
 }
 .quantity__row {
-  display: none;
   width: 88px;
   font-weight: 700;
   text-align: center;
 }
-.quantity input:checked + .quantity__row {
-  display: flex;
-}
-.quantity__row label,
-.quantity__row span {
+.quantity__row button {
   width: 28px;
   line-height: 28px;
   color: var(--lime);
   cursor: pointer;
 }
-.quantity__row span {
+.quantity__row button:disabled {
   opacity: 0.45;
   cursor: default;
 }
@@ -597,43 +591,6 @@
     padding-inline: 8px;
   }
 }
-.purchase:has(.quantity input:not(#qty1):checked) .purchase__sum {
-  font-size: 0;
-  letter-spacing: 0;
-}
-.purchase__sum::after {
-  font:
-    800 13px Onest,
-    sans-serif;
-  letter-spacing: 1.5px;
-}
-.purchase:has(#qty2:checked) {
-  --qty: 2;
-}
-.purchase:has(#qty3:checked) {
-  --qty: 3;
-}
-.purchase:has(#qty4:checked) {
-  --qty: 4;
-}
-.purchase:has(#qty5:checked) {
-  --qty: 5;
-}
-.purchase:has(#qty6:checked) {
-  --qty: 6;
-}
-.purchase:has(#qty7:checked) {
-  --qty: 7;
-}
-.purchase:has(#qty8:checked) {
-  --qty: 8;
-}
-.purchase:has(#qty9:checked) {
-  --qty: 9;
-}
-.purchase:has(#qty10:checked) {
-  --qty: 10;
-}
 @media (max-width: 760px) {
   .item {
     padding: 16px 0 28px;
@@ -756,8 +713,7 @@
     width: 68px;
     font-size: 12px;
   }
-  .quantity__row label,
-  .quantity__row span {
+  .quantity__row button {
     color: white;
   }
   .specs__row--size {
@@ -798,10 +754,6 @@
       bold 12px/16px Inter,
       sans-serif;
     letter-spacing: 0;
-  }
-  .purchase__sum::after {
-    font: inherit;
-    font-size: 12px;
   }
   .info details {
     padding: 0;

@@ -8,11 +8,12 @@
     <link href="assets/images/icons/mark.svg" rel="icon" />
     <link href="css/style.css" rel="stylesheet" />
     <link href="css/currency.css" rel="stylesheet" />
-    <script defer src="js/currency.js"></script>
-    <link href="css/prices.css" rel="stylesheet" />
     <link href="css/responsive.css" rel="stylesheet" />
     <link href="css/cart.css" rel="stylesheet" />
-    <link rel="stylesheet" href="css/checkout.css" />
+    <link href="css/checkout.css" rel="stylesheet" />
+    <script defer src="js/currency.js"></script>
+    <script defer src="js/common.js"></script>
+    <script defer src="js/basket.js"></script>
     <script defer src="js/checkout.js"></script>
   </head>
   <body>
@@ -26,46 +27,28 @@
       <div class="header__actions">
         <a class="header__account" aria-label="Личный кабинет" href="account.html"></a>
         <a aria-label="Поиск" class="header__search" href="catalog.html#search">ПОИСК</a>
-        <a aria-current="page" class="header__cart button" href="cart.html">КОРЗИНА · <span class="amount"></span></a>
-        <button type="button" aria-label="Открыть меню" class="header__toggle" aria-controls="menu" popovertarget="menu"></button>
+        <a aria-current="page" class="header__cart button" href="cart.html">КОРЗИНА · <span class="cart-count">0</span></a>
+        <button type="button" class="header__toggle" aria-controls="menu" aria-label="Открыть меню" popovertarget="menu"></button>
       </div>
       <nav aria-label="Мобильное меню" class="menu" id="menu" popover>
-        <button type="button" aria-label="Закрыть меню" class="menu__close" popovertarget="menu">×</button>
-        <a href="account.html">ЛИЧНЫЙ КАБИНЕТ</a>
-        <a href="catalog.html">КАТАЛОГ</a> <a href="index.html#about">О НАС</a>
-        <a href="index.html#delivery">ДОСТАВКА</a>
-        <a href="contacts.html">КОНТАКТЫ</a>
+        <div class="menu__top">
+          <a class="logo" aria-label="Urban Drift — Главная" href="index.html"><span class="logo__mark">UD</span> URBAN DRIFT</a>
+          <button type="button" class="menu__close" aria-label="Закрыть меню" popovertarget="menu" popovertargetaction="hide"></button>
+        </div>
+        <div class="menu__links">
+          <a href="catalog.html">Каталог</a>
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#delivery">Доставка</a>
+          <a href="contacts.html">Контакты</a>
+          <a href="account.html">Личный кабинет</a>
+        </div>
+        <a class="menu__cart button" href="cart.html">КОРЗИНА · <span class="cart-count">0</span></a>
       </nav>
     </header>
     <main class="basket basket--checkout wrap">
-      <span class="checkout-anchor" id="checkout"></span>
       <div class="checkout-intro">
         <nav aria-label="Шаг заказа">
-          <a class="checkout-intro__back route route--default" href="cart.html#top"
-            ><span class="desktop">Вернуться в корзину</span><span class="mobile">В корзину</span></a
-          ><a class="checkout-intro__back route route--owners" href="cart.html#owners"
-            ><span class="desktop">Вернуться в корзину</span><span class="mobile">В корзину</span></a
-          ><a class="checkout-intro__back route route--taji" href="cart.html#taji"
-            ><span class="desktop">Вернуться в корзину</span><span class="mobile">В корзину</span></a
-          ><a class="checkout-intro__back route route--starblazer" href="cart.html#starblazer"
-            ><span class="desktop">Вернуться в корзину</span><span class="mobile">В корзину</span></a
-          ><a class="checkout-intro__back route route--cargo" href="cart.html#cargo"
-            ><span class="desktop">Вернуться в корзину</span><span class="mobile">В корзину</span></a
-          ><a class="checkout-intro__back route route--script" href="cart.html#script"
-            ><span class="desktop">Вернуться в корзину</span><span class="mobile">В корзину</span></a
-          ><a class="checkout-intro__back route route--denim" href="cart.html#denim"
-            ><span class="desktop">Вернуться в корзину</span><span class="mobile">В корзину</span></a
-          ><a class="checkout-intro__back route route--reflect" href="cart.html#reflect"
-            ><span class="desktop">Вернуться в корзину</span><span class="mobile">В корзину</span></a
-          ><a class="checkout-intro__back route route--irwin" href="cart.html#irwin"
-            ><span class="desktop">Вернуться в корзину</span><span class="mobile">В корзину</span></a
-          ><a class="checkout-intro__back route route--firebird" href="cart.html#firebird"
-            ><span class="desktop">Вернуться в корзину</span><span class="mobile">В корзину</span></a
-          ><a class="checkout-intro__back route route--track" href="cart.html#track"
-            ><span class="desktop">Вернуться в корзину</span><span class="mobile">В корзину</span></a
-          ><a class="checkout-intro__back route route--fleece" href="cart.html#fleece"
-            ><span class="desktop">Вернуться в корзину</span><span class="mobile">В корзину</span></a
-          ><a class="checkout-intro__back route route--ultra" href="cart.html#ultra"
+          <a class="checkout-intro__back" href="cart.html"
             ><span class="desktop">Вернуться в корзину</span><span class="mobile">В корзину</span></a
           >
           <span class="desktop"> • </span><span class="mobile"> / </span>Шаг 2 из 2<span class="desktop"
@@ -75,29 +58,29 @@
         <h1 class="heading">CHECKOUT <span class="heading__label heading__label--violet">STEP 2 OF 2</span></h1>
         <p>Заполните данные для доставки с примеркой и выберите комфортный способ оплаты</p>
       </div>
-      <h1 class="heading">CART <span class="heading__label heading__label--violet">YOUR WARDROBE</span></h1>
-      <div class="basket__body">
+      <p class="load-error" id="basket-error" hidden></p>
+      <div class="basket__body" hidden>
         <form class="checkout-fields" id="order-form" novalidate>
           <section class="recipient">
             <h2 class="checkout-fields__title">1. ДАННЫЕ ПОЛУЧАТЕЛЯ</h2>
             <label class="field field--wide"
-              >Имя и фамилия<input type="text" autocomplete="name" placeholder="Александра Васильева"
+              >Имя и фамилия<input type="text" autocomplete="name" placeholder="Александра Васильева" name="recipient"
                 required aria-describedby="name-error" />
               <small class="field__error" id="name-error" aria-live="polite"></small>
             </label>
             <label class="field"
-              >Телефон<input type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"
+              >Телефон<input type="tel" autocomplete="tel" name="phone" placeholder="+7 (___) ___-__-__"
                 required aria-describedby="tel-error" />
               <small class="field__error" id="tel-error" aria-live="polite"></small>
             </label>
             <label class="field"
-              >Электронная почта<input type="email" autocomplete="email" placeholder="name@example.com"
+              >Электронная почта<input type="email" autocomplete="email" name="email" placeholder="name@example.com"
                 required aria-describedby="email-error" />
               <small class="field__error" id="email-error" aria-live="polite"></small>
             </label>
             <label class="field field--wide"
               ><span>Адрес доставки<span class="desktop"> (город, улица, дом, квартира)</span></span
-              ><input type="text" autocomplete="street-address" placeholder="Город, улица, дом, квартира"
+              ><input type="text" autocomplete="street-address" name="address" placeholder="Город, улица, дом, квартира"
                 required aria-describedby="street-address-error" />
               <small class="field__error" id="street-address-error" aria-live="polite"></small>
             </label>
@@ -110,7 +93,7 @@
             <h2 class="checkout-fields__title" id="payment-title">2. СПОСОБ ОПЛАТЫ</h2>
             <div class="payment__methods" role="radiogroup" aria-labelledby="payment-title" aria-describedby="method-error">
               <label
-                ><input name="method" type="radio" value="card" required checked /><span
+                ><input name="method" type="radio" value="card" checked /><span
                   >Оплата картой<small>Visa, MC, МИР</small></span
                 ></label
               >
@@ -139,612 +122,24 @@
             </p>
             <p class="payment__later">Оплата при получении после примерки.</p>
             <div class="payment__bottom">
-              <a class="payment__back route route--default" href="cart.html#top">‹　Назад</a
-              ><a class="payment__back route route--owners" href="cart.html#owners">‹　Назад</a
-              ><a class="payment__back route route--taji" href="cart.html#taji">‹　Назад</a
-              ><a class="payment__back route route--starblazer" href="cart.html#starblazer">‹　Назад</a
-              ><a class="payment__back route route--cargo" href="cart.html#cargo">‹　Назад</a
-              ><a class="payment__back route route--script" href="cart.html#script">‹　Назад</a
-              ><a class="payment__back route route--denim" href="cart.html#denim">‹　Назад</a
-              ><a class="payment__back route route--reflect" href="cart.html#reflect">‹　Назад</a
-              ><a class="payment__back route route--irwin" href="cart.html#irwin">‹　Назад</a
-              ><a class="payment__back route route--firebird" href="cart.html#firebird">‹　Назад</a
-              ><a class="payment__back route route--track" href="cart.html#track">‹　Назад</a
-              ><a class="payment__back route route--fleece" href="cart.html#fleece">‹　Назад</a
-              ><a class="payment__back route route--ultra" href="cart.html#ultra">‹　Назад</a
-              ><span>Демонстрационный режим</span>
+              <a class="payment__back" href="cart.html">‹　Назад</a><span>Демонстрационный режим</span>
             </div>
           </section>
         </form>
         <div class="review">
           <div class="review__top">
-            <h2>ВАШ ЗАКАЗ (<span class="amount"></span>)</h2>
-            <a class="review__edit route route--default" href="cart.html#top"
-              ><span class="mobile">←　</span>Редактировать<span class="mobile"> корзину</span></a
-            ><a class="review__edit route route--owners" href="cart.html#owners"
-              ><span class="mobile">←　</span>Редактировать<span class="mobile"> корзину</span></a
-            ><a class="review__edit route route--taji" href="cart.html#taji"
-              ><span class="mobile">←　</span>Редактировать<span class="mobile"> корзину</span></a
-            ><a class="review__edit route route--starblazer" href="cart.html#starblazer"
-              ><span class="mobile">←　</span>Редактировать<span class="mobile"> корзину</span></a
-            ><a class="review__edit route route--cargo" href="cart.html#cargo"
-              ><span class="mobile">←　</span>Редактировать<span class="mobile"> корзину</span></a
-            ><a class="review__edit route route--script" href="cart.html#script"
-              ><span class="mobile">←　</span>Редактировать<span class="mobile"> корзину</span></a
-            ><a class="review__edit route route--denim" href="cart.html#denim"
-              ><span class="mobile">←　</span>Редактировать<span class="mobile"> корзину</span></a
-            ><a class="review__edit route route--reflect" href="cart.html#reflect"
-              ><span class="mobile">←　</span>Редактировать<span class="mobile"> корзину</span></a
-            ><a class="review__edit route route--irwin" href="cart.html#irwin"
-              ><span class="mobile">←　</span>Редактировать<span class="mobile"> корзину</span></a
-            ><a class="review__edit route route--firebird" href="cart.html#firebird"
-              ><span class="mobile">←　</span>Редактировать<span class="mobile"> корзину</span></a
-            ><a class="review__edit route route--track" href="cart.html#track"
-              ><span class="mobile">←　</span>Редактировать<span class="mobile"> корзину</span></a
-            ><a class="review__edit route route--fleece" href="cart.html#fleece"
-              ><span class="mobile">←　</span>Редактировать<span class="mobile"> корзину</span></a
-            ><a class="review__edit route route--ultra" href="cart.html#ultra"
+            <h2>ВАШ ЗАКАЗ (<span class="amount">0</span>)</h2>
+            <a class="review__edit" href="cart.html"
               ><span class="mobile">←　</span>Редактировать<span class="mobile"> корзину</span></a
             >
           </div>
-          <section class="lines" aria-label="Товары в корзине">
-            <div class="lines__head"><span>Изделие</span><span>Количество</span><span>Стоимость</span></div>
-            <article class="line" id="owners">
-              <span class="checkout-anchor" id="checkout-owners"></span>
-              <a class="line__image" href="products/product-owners.html"
-                ><img src="assets/images/products/owners.jpg" alt="Худи Owners Club"
-              /></a>
-              <div class="line__desc">
-                <h2><a href="products/product-owners.html">Худи Owners Club</a></h2>
-                <p>
-                  <span class="desktop">Цвет: </span>Графит　·　Размер
-                  <select aria-label="Размер — Худи Owners Club">
-                    <option>XS/S</option>
-                    <option>S</option>
-                    <option selected>M</option>
-                    <option>L</option>
-                    <option>XL</option>
-                  </select>
-                </p>
-              </div>
-              <div class="stepper" role="radiogroup" aria-label="Количество — Худи Owners Club">
-                <input type="radio" name="owners" id="owners-1" value="1" aria-label="1" checked />
-                <div><span>−</span><b>1</b><label for="owners-2">+</label></div>
-                <input type="radio" name="owners" id="owners-2" value="2" aria-label="2" />
-                <div><label for="owners-1">−</label><b>2</b><label for="owners-3">+</label></div>
-                <input type="radio" name="owners" id="owners-3" value="3" aria-label="3" />
-                <div><label for="owners-2">−</label><b>3</b><label for="owners-4">+</label></div>
-                <input type="radio" name="owners" id="owners-4" value="4" aria-label="4" />
-                <div><label for="owners-3">−</label><b>4</b><label for="owners-5">+</label></div>
-                <input type="radio" name="owners" id="owners-5" value="5" aria-label="5" />
-                <div><label for="owners-4">−</label><b>5</b><label for="owners-6">+</label></div>
-                <input type="radio" name="owners" id="owners-6" value="6" aria-label="6" />
-                <div><label for="owners-5">−</label><b>6</b><label for="owners-7">+</label></div>
-                <input type="radio" name="owners" id="owners-7" value="7" aria-label="7" />
-                <div><label for="owners-6">−</label><b>7</b><label for="owners-8">+</label></div>
-                <input type="radio" name="owners" id="owners-8" value="8" aria-label="8" />
-                <div><label for="owners-7">−</label><b>8</b><label for="owners-9">+</label></div>
-                <input type="radio" name="owners" id="owners-9" value="9" aria-label="9" />
-                <div><label for="owners-8">−</label><b>9</b><label for="owners-10">+</label></div>
-                <input type="radio" name="owners" id="owners-10" value="10" aria-label="10" />
-                <div><label for="owners-9">−</label><b>10</b><span>+</span></div>
-              </div>
-
-              <strong class="line__price money"></strong>
-              <label class="line__remove"
-                ><input type="checkbox" aria-label="Удалить Худи Owners Club" />×</label
-              >
-            </article>
-            <article class="line" id="taji">
-              <span class="checkout-anchor" id="checkout-taji"></span>
-              <a class="line__image" href="products/product-taji.html"
-                ><img src="assets/images/products/taji.jpg" alt="Широкие джинсы Taji"
-              /></a>
-              <div class="line__desc">
-                <h2><a href="products/product-taji.html">Широкие джинсы Taji</a></h2>
-                <p>
-                  <span class="desktop">Цвет: </span>Белый　·　Размер
-                  <select aria-label="Размер — Широкие джинсы Taji">
-                    <option>XS/S</option>
-                    <option selected>S</option>
-                    <option>M</option>
-                    <option>L</option>
-                    <option>XL</option>
-                  </select>
-                </p>
-              </div>
-              <div class="stepper" role="radiogroup" aria-label="Количество — Широкие джинсы Taji">
-                <input type="radio" name="taji" id="taji-1" value="1" aria-label="1" checked />
-                <div><span>−</span><b>1</b><label for="taji-2">+</label></div>
-                <input type="radio" name="taji" id="taji-2" value="2" aria-label="2" />
-                <div><label for="taji-1">−</label><b>2</b><label for="taji-3">+</label></div>
-                <input type="radio" name="taji" id="taji-3" value="3" aria-label="3" />
-                <div><label for="taji-2">−</label><b>3</b><label for="taji-4">+</label></div>
-                <input type="radio" name="taji" id="taji-4" value="4" aria-label="4" />
-                <div><label for="taji-3">−</label><b>4</b><label for="taji-5">+</label></div>
-                <input type="radio" name="taji" id="taji-5" value="5" aria-label="5" />
-                <div><label for="taji-4">−</label><b>5</b><label for="taji-6">+</label></div>
-                <input type="radio" name="taji" id="taji-6" value="6" aria-label="6" />
-                <div><label for="taji-5">−</label><b>6</b><label for="taji-7">+</label></div>
-                <input type="radio" name="taji" id="taji-7" value="7" aria-label="7" />
-                <div><label for="taji-6">−</label><b>7</b><label for="taji-8">+</label></div>
-                <input type="radio" name="taji" id="taji-8" value="8" aria-label="8" />
-                <div><label for="taji-7">−</label><b>8</b><label for="taji-9">+</label></div>
-                <input type="radio" name="taji" id="taji-9" value="9" aria-label="9" />
-                <div><label for="taji-8">−</label><b>9</b><label for="taji-10">+</label></div>
-                <input type="radio" name="taji" id="taji-10" value="10" aria-label="10" />
-                <div><label for="taji-9">−</label><b>10</b><span>+</span></div>
-              </div>
-
-              <strong class="line__price money"></strong>
-              <label class="line__remove"
-                ><input type="checkbox" aria-label="Удалить Широкие джинсы Taji" />×</label
-              >
-            </article>
-            <article class="line" id="starblazer">
-              <span class="checkout-anchor" id="checkout-starblazer"></span>
-              <a class="line__image" href="products/product.html"><img src="assets/images/products/full.jpg" alt="Худи Starblazer" /></a>
-              <div class="line__desc">
-                <h2><a href="products/product.html">Худи Starblazer</a></h2>
-                <p>
-                  <span class="desktop">Цвет: </span>Розовый　·　Размер
-                  <select aria-label="Размер — Худи Starblazer">
-                    <option>XS/S</option>
-                    <option>S</option>
-                    <option selected>M</option>
-                    <option>L</option>
-                    <option>XL</option>
-                  </select>
-                </p>
-              </div>
-              <div class="stepper" role="radiogroup" aria-label="Количество — Худи Starblazer">
-                <input type="radio" name="starblazer" id="starblazer-1" value="1" aria-label="1" checked />
-                <div><span>−</span><b>1</b><label for="starblazer-2">+</label></div>
-                <input type="radio" name="starblazer" id="starblazer-2" value="2" aria-label="2" />
-                <div><label for="starblazer-1">−</label><b>2</b><label for="starblazer-3">+</label></div>
-                <input type="radio" name="starblazer" id="starblazer-3" value="3" aria-label="3" />
-                <div><label for="starblazer-2">−</label><b>3</b><label for="starblazer-4">+</label></div>
-                <input type="radio" name="starblazer" id="starblazer-4" value="4" aria-label="4" />
-                <div><label for="starblazer-3">−</label><b>4</b><label for="starblazer-5">+</label></div>
-                <input type="radio" name="starblazer" id="starblazer-5" value="5" aria-label="5" />
-                <div><label for="starblazer-4">−</label><b>5</b><label for="starblazer-6">+</label></div>
-                <input type="radio" name="starblazer" id="starblazer-6" value="6" aria-label="6" />
-                <div><label for="starblazer-5">−</label><b>6</b><label for="starblazer-7">+</label></div>
-                <input type="radio" name="starblazer" id="starblazer-7" value="7" aria-label="7" />
-                <div><label for="starblazer-6">−</label><b>7</b><label for="starblazer-8">+</label></div>
-                <input type="radio" name="starblazer" id="starblazer-8" value="8" aria-label="8" />
-                <div><label for="starblazer-7">−</label><b>8</b><label for="starblazer-9">+</label></div>
-                <input type="radio" name="starblazer" id="starblazer-9" value="9" aria-label="9" />
-                <div><label for="starblazer-8">−</label><b>9</b><label for="starblazer-10">+</label></div>
-                <input type="radio" name="starblazer" id="starblazer-10" value="10" aria-label="10" />
-                <div><label for="starblazer-9">−</label><b>10</b><span>+</span></div>
-              </div>
-
-              <strong class="line__price money"></strong>
-              <label class="line__remove"
-                ><input type="checkbox" aria-label="Удалить Худи Starblazer" />×</label
-              >
-            </article>
-            <article class="line" id="cargo">
-              <span class="checkout-anchor" id="checkout-cargo"></span>
-              <a class="line__image" href="products/product-cargo.html"
-                ><img loading="lazy" src="assets/images/products/cargo.jpg" alt="Брюки карго Carhartt WIP"
-              /></a>
-              <div class="line__desc">
-                <h2><a href="products/product-cargo.html">Брюки карго Carhartt WIP</a></h2>
-                <p>
-                  <span class="desktop">Цвет: </span>Чёрный　·　Размер
-                  <select aria-label="Размер — Брюки карго Carhartt WIP">
-                    <option>XS/S</option>
-                    <option>S</option>
-                    <option selected>M</option>
-                    <option>L</option>
-                    <option>XL</option>
-                  </select>
-                </p>
-              </div>
-              <div class="stepper" role="radiogroup" aria-label="Количество — Брюки карго Carhartt WIP">
-                <input type="radio" name="cargo" id="cargo-1" value="1" aria-label="1" checked />
-                <div><span>−</span><b>1</b><label for="cargo-2">+</label></div>
-                <input type="radio" name="cargo" id="cargo-2" value="2" aria-label="2" />
-                <div><label for="cargo-1">−</label><b>2</b><label for="cargo-3">+</label></div>
-                <input type="radio" name="cargo" id="cargo-3" value="3" aria-label="3" />
-                <div><label for="cargo-2">−</label><b>3</b><label for="cargo-4">+</label></div>
-                <input type="radio" name="cargo" id="cargo-4" value="4" aria-label="4" />
-                <div><label for="cargo-3">−</label><b>4</b><label for="cargo-5">+</label></div>
-                <input type="radio" name="cargo" id="cargo-5" value="5" aria-label="5" />
-                <div><label for="cargo-4">−</label><b>5</b><label for="cargo-6">+</label></div>
-                <input type="radio" name="cargo" id="cargo-6" value="6" aria-label="6" />
-                <div><label for="cargo-5">−</label><b>6</b><label for="cargo-7">+</label></div>
-                <input type="radio" name="cargo" id="cargo-7" value="7" aria-label="7" />
-                <div><label for="cargo-6">−</label><b>7</b><label for="cargo-8">+</label></div>
-                <input type="radio" name="cargo" id="cargo-8" value="8" aria-label="8" />
-                <div><label for="cargo-7">−</label><b>8</b><label for="cargo-9">+</label></div>
-                <input type="radio" name="cargo" id="cargo-9" value="9" aria-label="9" />
-                <div><label for="cargo-8">−</label><b>9</b><label for="cargo-10">+</label></div>
-                <input type="radio" name="cargo" id="cargo-10" value="10" aria-label="10" />
-                <div><label for="cargo-9">−</label><b>10</b><span>+</span></div>
-              </div>
-
-              <strong class="line__price money"></strong>
-              <label class="line__remove"
-                ><input type="checkbox" aria-label="Удалить Брюки карго Carhartt WIP" />×</label
-              >
-            </article>
-            <article class="line" id="script">
-              <span class="checkout-anchor" id="checkout-script"></span>
-              <a class="line__image" href="products/product-script.html"
-                ><img loading="lazy" src="assets/images/products/script.jpg" alt="Футболка Owners Club"
-              /></a>
-              <div class="line__desc">
-                <h2><a href="products/product-script.html">Футболка Owners Club</a></h2>
-                <p>
-                  <span class="desktop">Цвет: </span>Розовый　·　Размер
-                  <select aria-label="Размер — Футболка Owners Club">
-                    <option>XS/S</option>
-                    <option>S</option>
-                    <option selected>M</option>
-                    <option>L</option>
-                    <option>XL</option>
-                  </select>
-                </p>
-              </div>
-              <div class="stepper" role="radiogroup" aria-label="Количество — Футболка Owners Club">
-                <input type="radio" name="script" id="script-1" value="1" aria-label="1" checked />
-                <div><span>−</span><b>1</b><label for="script-2">+</label></div>
-                <input type="radio" name="script" id="script-2" value="2" aria-label="2" />
-                <div><label for="script-1">−</label><b>2</b><label for="script-3">+</label></div>
-                <input type="radio" name="script" id="script-3" value="3" aria-label="3" />
-                <div><label for="script-2">−</label><b>3</b><label for="script-4">+</label></div>
-                <input type="radio" name="script" id="script-4" value="4" aria-label="4" />
-                <div><label for="script-3">−</label><b>4</b><label for="script-5">+</label></div>
-                <input type="radio" name="script" id="script-5" value="5" aria-label="5" />
-                <div><label for="script-4">−</label><b>5</b><label for="script-6">+</label></div>
-                <input type="radio" name="script" id="script-6" value="6" aria-label="6" />
-                <div><label for="script-5">−</label><b>6</b><label for="script-7">+</label></div>
-                <input type="radio" name="script" id="script-7" value="7" aria-label="7" />
-                <div><label for="script-6">−</label><b>7</b><label for="script-8">+</label></div>
-                <input type="radio" name="script" id="script-8" value="8" aria-label="8" />
-                <div><label for="script-7">−</label><b>8</b><label for="script-9">+</label></div>
-                <input type="radio" name="script" id="script-9" value="9" aria-label="9" />
-                <div><label for="script-8">−</label><b>9</b><label for="script-10">+</label></div>
-                <input type="radio" name="script" id="script-10" value="10" aria-label="10" />
-                <div><label for="script-9">−</label><b>10</b><span>+</span></div>
-              </div>
-
-              <strong class="line__price money"></strong>
-              <label class="line__remove"
-                ><input type="checkbox" aria-label="Удалить Футболка Owners Club" />×</label
-              >
-            </article>
-            <article class="line" id="denim">
-              <span class="checkout-anchor" id="checkout-denim"></span>
-              <a class="line__image" href="products/product-denim.html"
-                ><img loading="lazy" src="assets/images/products/denim.jpg" alt="Джинсы Landon"
-              /></a>
-              <div class="line__desc">
-                <h2><a href="products/product-denim.html">Джинсы Landon</a></h2>
-                <p>
-                  <span class="desktop">Цвет: </span>Синий　·　Размер
-                  <select aria-label="Размер — Джинсы Landon">
-                    <option>XS/S</option>
-                    <option>S</option>
-                    <option selected>M</option>
-                    <option>L</option>
-                    <option>XL</option>
-                  </select>
-                </p>
-              </div>
-              <div class="stepper" role="radiogroup" aria-label="Количество — Джинсы Landon">
-                <input type="radio" name="denim" id="denim-1" value="1" aria-label="1" checked />
-                <div><span>−</span><b>1</b><label for="denim-2">+</label></div>
-                <input type="radio" name="denim" id="denim-2" value="2" aria-label="2" />
-                <div><label for="denim-1">−</label><b>2</b><label for="denim-3">+</label></div>
-                <input type="radio" name="denim" id="denim-3" value="3" aria-label="3" />
-                <div><label for="denim-2">−</label><b>3</b><label for="denim-4">+</label></div>
-                <input type="radio" name="denim" id="denim-4" value="4" aria-label="4" />
-                <div><label for="denim-3">−</label><b>4</b><label for="denim-5">+</label></div>
-                <input type="radio" name="denim" id="denim-5" value="5" aria-label="5" />
-                <div><label for="denim-4">−</label><b>5</b><label for="denim-6">+</label></div>
-                <input type="radio" name="denim" id="denim-6" value="6" aria-label="6" />
-                <div><label for="denim-5">−</label><b>6</b><label for="denim-7">+</label></div>
-                <input type="radio" name="denim" id="denim-7" value="7" aria-label="7" />
-                <div><label for="denim-6">−</label><b>7</b><label for="denim-8">+</label></div>
-                <input type="radio" name="denim" id="denim-8" value="8" aria-label="8" />
-                <div><label for="denim-7">−</label><b>8</b><label for="denim-9">+</label></div>
-                <input type="radio" name="denim" id="denim-9" value="9" aria-label="9" />
-                <div><label for="denim-8">−</label><b>9</b><label for="denim-10">+</label></div>
-                <input type="radio" name="denim" id="denim-10" value="10" aria-label="10" />
-                <div><label for="denim-9">−</label><b>10</b><span>+</span></div>
-              </div>
-
-              <strong class="line__price money"></strong>
-              <label class="line__remove"><input type="checkbox" aria-label="Удалить Джинсы Landon" />×</label>
-            </article>
-            <article class="line" id="reflect">
-              <span class="checkout-anchor" id="checkout-reflect"></span>
-              <a class="line__image" href="products/product-reflect.html"
-                ><img loading="lazy" src="assets/images/products/reflect.jpg" alt="Футболка Reflect"
-              /></a>
-              <div class="line__desc">
-                <h2><a href="products/product-reflect.html">Футболка Reflect</a></h2>
-                <p>
-                  <span class="desktop">Цвет: </span>Чёрный　·　Размер
-                  <select aria-label="Размер — Футболка Reflect">
-                    <option>XS/S</option>
-                    <option>S</option>
-                    <option selected>M</option>
-                    <option>L</option>
-                    <option>XL</option>
-                  </select>
-                </p>
-              </div>
-              <div class="stepper" role="radiogroup" aria-label="Количество — Футболка Reflect">
-                <input type="radio" name="reflect" id="reflect-1" value="1" aria-label="1" checked />
-                <div><span>−</span><b>1</b><label for="reflect-2">+</label></div>
-                <input type="radio" name="reflect" id="reflect-2" value="2" aria-label="2" />
-                <div><label for="reflect-1">−</label><b>2</b><label for="reflect-3">+</label></div>
-                <input type="radio" name="reflect" id="reflect-3" value="3" aria-label="3" />
-                <div><label for="reflect-2">−</label><b>3</b><label for="reflect-4">+</label></div>
-                <input type="radio" name="reflect" id="reflect-4" value="4" aria-label="4" />
-                <div><label for="reflect-3">−</label><b>4</b><label for="reflect-5">+</label></div>
-                <input type="radio" name="reflect" id="reflect-5" value="5" aria-label="5" />
-                <div><label for="reflect-4">−</label><b>5</b><label for="reflect-6">+</label></div>
-                <input type="radio" name="reflect" id="reflect-6" value="6" aria-label="6" />
-                <div><label for="reflect-5">−</label><b>6</b><label for="reflect-7">+</label></div>
-                <input type="radio" name="reflect" id="reflect-7" value="7" aria-label="7" />
-                <div><label for="reflect-6">−</label><b>7</b><label for="reflect-8">+</label></div>
-                <input type="radio" name="reflect" id="reflect-8" value="8" aria-label="8" />
-                <div><label for="reflect-7">−</label><b>8</b><label for="reflect-9">+</label></div>
-                <input type="radio" name="reflect" id="reflect-9" value="9" aria-label="9" />
-                <div><label for="reflect-8">−</label><b>9</b><label for="reflect-10">+</label></div>
-                <input type="radio" name="reflect" id="reflect-10" value="10" aria-label="10" />
-                <div><label for="reflect-9">−</label><b>10</b><span>+</span></div>
-              </div>
-
-              <strong class="line__price money"></strong>
-              <label class="line__remove"
-                ><input type="checkbox" aria-label="Удалить Футболка Reflect" />×</label
-              >
-            </article>
-            <article class="line" id="irwin">
-              <span class="checkout-anchor" id="checkout-irwin"></span>
-              <a class="line__image" href="products/product-irwin.html"
-                ><img loading="lazy" src="assets/images/products/irwin.jpg" alt="Шорты Irwin"
-              /></a>
-              <div class="line__desc">
-                <h2><a href="products/product-irwin.html">Шорты Irwin</a></h2>
-                <p>
-                  <span class="desktop">Цвет: </span>Чёрный　·　Размер
-                  <select aria-label="Размер — Шорты Irwin">
-                    <option>XS/S</option>
-                    <option>S</option>
-                    <option selected>M</option>
-                    <option>L</option>
-                    <option>XL</option>
-                  </select>
-                </p>
-              </div>
-              <div class="stepper" role="radiogroup" aria-label="Количество — Шорты Irwin">
-                <input type="radio" name="irwin" id="irwin-1" value="1" aria-label="1" checked />
-                <div><span>−</span><b>1</b><label for="irwin-2">+</label></div>
-                <input type="radio" name="irwin" id="irwin-2" value="2" aria-label="2" />
-                <div><label for="irwin-1">−</label><b>2</b><label for="irwin-3">+</label></div>
-                <input type="radio" name="irwin" id="irwin-3" value="3" aria-label="3" />
-                <div><label for="irwin-2">−</label><b>3</b><label for="irwin-4">+</label></div>
-                <input type="radio" name="irwin" id="irwin-4" value="4" aria-label="4" />
-                <div><label for="irwin-3">−</label><b>4</b><label for="irwin-5">+</label></div>
-                <input type="radio" name="irwin" id="irwin-5" value="5" aria-label="5" />
-                <div><label for="irwin-4">−</label><b>5</b><label for="irwin-6">+</label></div>
-                <input type="radio" name="irwin" id="irwin-6" value="6" aria-label="6" />
-                <div><label for="irwin-5">−</label><b>6</b><label for="irwin-7">+</label></div>
-                <input type="radio" name="irwin" id="irwin-7" value="7" aria-label="7" />
-                <div><label for="irwin-6">−</label><b>7</b><label for="irwin-8">+</label></div>
-                <input type="radio" name="irwin" id="irwin-8" value="8" aria-label="8" />
-                <div><label for="irwin-7">−</label><b>8</b><label for="irwin-9">+</label></div>
-                <input type="radio" name="irwin" id="irwin-9" value="9" aria-label="9" />
-                <div><label for="irwin-8">−</label><b>9</b><label for="irwin-10">+</label></div>
-                <input type="radio" name="irwin" id="irwin-10" value="10" aria-label="10" />
-                <div><label for="irwin-9">−</label><b>10</b><span>+</span></div>
-              </div>
-
-              <strong class="line__price money"></strong>
-              <label class="line__remove"><input type="checkbox" aria-label="Удалить Шорты Irwin" />×</label>
-            </article>
-            <article class="line" id="firebird">
-              <span class="checkout-anchor" id="checkout-firebird"></span>
-              <a class="line__image" href="products/product-firebird.html"
-                ><img loading="lazy" src="assets/images/products/firebird.jpg" alt="Олимпийка Firebird"
-              /></a>
-              <div class="line__desc">
-                <h2><a href="products/product-firebird.html">Олимпийка Firebird</a></h2>
-                <p>
-                  <span class="desktop">Цвет: </span>Чёрный　·　Размер
-                  <select aria-label="Размер — Олимпийка Firebird">
-                    <option>XS/S</option>
-                    <option>S</option>
-                    <option selected>M</option>
-                    <option>L</option>
-                    <option>XL</option>
-                  </select>
-                </p>
-              </div>
-              <div class="stepper" role="radiogroup" aria-label="Количество — Олимпийка Firebird">
-                <input type="radio" name="firebird" id="firebird-1" value="1" aria-label="1" checked />
-                <div><span>−</span><b>1</b><label for="firebird-2">+</label></div>
-                <input type="radio" name="firebird" id="firebird-2" value="2" aria-label="2" />
-                <div><label for="firebird-1">−</label><b>2</b><label for="firebird-3">+</label></div>
-                <input type="radio" name="firebird" id="firebird-3" value="3" aria-label="3" />
-                <div><label for="firebird-2">−</label><b>3</b><label for="firebird-4">+</label></div>
-                <input type="radio" name="firebird" id="firebird-4" value="4" aria-label="4" />
-                <div><label for="firebird-3">−</label><b>4</b><label for="firebird-5">+</label></div>
-                <input type="radio" name="firebird" id="firebird-5" value="5" aria-label="5" />
-                <div><label for="firebird-4">−</label><b>5</b><label for="firebird-6">+</label></div>
-                <input type="radio" name="firebird" id="firebird-6" value="6" aria-label="6" />
-                <div><label for="firebird-5">−</label><b>6</b><label for="firebird-7">+</label></div>
-                <input type="radio" name="firebird" id="firebird-7" value="7" aria-label="7" />
-                <div><label for="firebird-6">−</label><b>7</b><label for="firebird-8">+</label></div>
-                <input type="radio" name="firebird" id="firebird-8" value="8" aria-label="8" />
-                <div><label for="firebird-7">−</label><b>8</b><label for="firebird-9">+</label></div>
-                <input type="radio" name="firebird" id="firebird-9" value="9" aria-label="9" />
-                <div><label for="firebird-8">−</label><b>9</b><label for="firebird-10">+</label></div>
-                <input type="radio" name="firebird" id="firebird-10" value="10" aria-label="10" />
-                <div><label for="firebird-9">−</label><b>10</b><span>+</span></div>
-              </div>
-
-              <strong class="line__price money"></strong>
-              <label class="line__remove"
-                ><input type="checkbox" aria-label="Удалить Олимпийка Firebird" />×</label
-              >
-            </article>
-            <article class="line" id="track">
-              <span class="checkout-anchor" id="checkout-track"></span>
-              <a class="line__image" href="products/product-track.html"
-                ><img loading="lazy" src="assets/images/products/track.jpg" alt="Брюки Classic Track"
-              /></a>
-              <div class="line__desc">
-                <h2><a href="products/product-track.html">Брюки Classic Track</a></h2>
-                <p>
-                  <span class="desktop">Цвет: </span>Чёрный　·　Размер
-                  <select aria-label="Размер — Брюки Classic Track">
-                    <option>XS/S</option>
-                    <option>S</option>
-                    <option selected>M</option>
-                    <option>L</option>
-                    <option>XL</option>
-                  </select>
-                </p>
-              </div>
-              <div class="stepper" role="radiogroup" aria-label="Количество — Брюки Classic Track">
-                <input type="radio" name="track" id="track-1" value="1" aria-label="1" checked />
-                <div><span>−</span><b>1</b><label for="track-2">+</label></div>
-                <input type="radio" name="track" id="track-2" value="2" aria-label="2" />
-                <div><label for="track-1">−</label><b>2</b><label for="track-3">+</label></div>
-                <input type="radio" name="track" id="track-3" value="3" aria-label="3" />
-                <div><label for="track-2">−</label><b>3</b><label for="track-4">+</label></div>
-                <input type="radio" name="track" id="track-4" value="4" aria-label="4" />
-                <div><label for="track-3">−</label><b>4</b><label for="track-5">+</label></div>
-                <input type="radio" name="track" id="track-5" value="5" aria-label="5" />
-                <div><label for="track-4">−</label><b>5</b><label for="track-6">+</label></div>
-                <input type="radio" name="track" id="track-6" value="6" aria-label="6" />
-                <div><label for="track-5">−</label><b>6</b><label for="track-7">+</label></div>
-                <input type="radio" name="track" id="track-7" value="7" aria-label="7" />
-                <div><label for="track-6">−</label><b>7</b><label for="track-8">+</label></div>
-                <input type="radio" name="track" id="track-8" value="8" aria-label="8" />
-                <div><label for="track-7">−</label><b>8</b><label for="track-9">+</label></div>
-                <input type="radio" name="track" id="track-9" value="9" aria-label="9" />
-                <div><label for="track-8">−</label><b>9</b><label for="track-10">+</label></div>
-                <input type="radio" name="track" id="track-10" value="10" aria-label="10" />
-                <div><label for="track-9">−</label><b>10</b><span>+</span></div>
-              </div>
-
-              <strong class="line__price money"></strong>
-              <label class="line__remove"
-                ><input type="checkbox" aria-label="Удалить Брюки Classic Track" />×</label
-              >
-            </article>
-            <article class="line" id="fleece">
-              <span class="checkout-anchor" id="checkout-fleece"></span>
-              <a class="line__image" href="products/product-fleece.html"
-                ><img loading="lazy" src="assets/images/products/fleece.jpg" alt="Флисовая куртка Sammee"
-              /></a>
-              <div class="line__desc">
-                <h2><a href="products/product-fleece.html">Флисовая куртка Sammee</a></h2>
-                <p>
-                  <span class="desktop">Цвет: </span>Бордовый　·　Размер
-                  <select aria-label="Размер — Флисовая куртка Sammee">
-                    <option>XS/S</option>
-                    <option>S</option>
-                    <option selected>M</option>
-                    <option>L</option>
-                    <option>XL</option>
-                  </select>
-                </p>
-              </div>
-              <div class="stepper" role="radiogroup" aria-label="Количество — Флисовая куртка Sammee">
-                <input type="radio" name="fleece" id="fleece-1" value="1" aria-label="1" checked />
-                <div><span>−</span><b>1</b><label for="fleece-2">+</label></div>
-                <input type="radio" name="fleece" id="fleece-2" value="2" aria-label="2" />
-                <div><label for="fleece-1">−</label><b>2</b><label for="fleece-3">+</label></div>
-                <input type="radio" name="fleece" id="fleece-3" value="3" aria-label="3" />
-                <div><label for="fleece-2">−</label><b>3</b><label for="fleece-4">+</label></div>
-                <input type="radio" name="fleece" id="fleece-4" value="4" aria-label="4" />
-                <div><label for="fleece-3">−</label><b>4</b><label for="fleece-5">+</label></div>
-                <input type="radio" name="fleece" id="fleece-5" value="5" aria-label="5" />
-                <div><label for="fleece-4">−</label><b>5</b><label for="fleece-6">+</label></div>
-                <input type="radio" name="fleece" id="fleece-6" value="6" aria-label="6" />
-                <div><label for="fleece-5">−</label><b>6</b><label for="fleece-7">+</label></div>
-                <input type="radio" name="fleece" id="fleece-7" value="7" aria-label="7" />
-                <div><label for="fleece-6">−</label><b>7</b><label for="fleece-8">+</label></div>
-                <input type="radio" name="fleece" id="fleece-8" value="8" aria-label="8" />
-                <div><label for="fleece-7">−</label><b>8</b><label for="fleece-9">+</label></div>
-                <input type="radio" name="fleece" id="fleece-9" value="9" aria-label="9" />
-                <div><label for="fleece-8">−</label><b>9</b><label for="fleece-10">+</label></div>
-                <input type="radio" name="fleece" id="fleece-10" value="10" aria-label="10" />
-                <div><label for="fleece-9">−</label><b>10</b><span>+</span></div>
-              </div>
-
-              <strong class="line__price money"></strong>
-              <label class="line__remove"
-                ><input type="checkbox" aria-label="Удалить Флисовая куртка Sammee" />×</label
-              >
-            </article>
-            <article class="line" id="ultra">
-              <span class="checkout-anchor" id="checkout-ultra"></span>
-              <a class="line__image" href="products/product-ultra.html"
-                ><img loading="lazy" src="assets/images/products/ultra.jpg" alt="Футболка Ultra Unbothered"
-              /></a>
-              <div class="line__desc">
-                <h2><a href="products/product-ultra.html">Футболка Ultra Unbothered</a></h2>
-                <p>
-                  <span class="desktop">Цвет: </span>Голубой　·　Размер
-                  <select aria-label="Размер — Футболка Ultra Unbothered">
-                    <option>XS/S</option>
-                    <option>S</option>
-                    <option selected>M</option>
-                    <option>L</option>
-                    <option>XL</option>
-                  </select>
-                </p>
-              </div>
-              <div class="stepper" role="radiogroup" aria-label="Количество — Футболка Ultra Unbothered">
-                <input type="radio" name="ultra" id="ultra-1" value="1" aria-label="1" checked />
-                <div><span>−</span><b>1</b><label for="ultra-2">+</label></div>
-                <input type="radio" name="ultra" id="ultra-2" value="2" aria-label="2" />
-                <div><label for="ultra-1">−</label><b>2</b><label for="ultra-3">+</label></div>
-                <input type="radio" name="ultra" id="ultra-3" value="3" aria-label="3" />
-                <div><label for="ultra-2">−</label><b>3</b><label for="ultra-4">+</label></div>
-                <input type="radio" name="ultra" id="ultra-4" value="4" aria-label="4" />
-                <div><label for="ultra-3">−</label><b>4</b><label for="ultra-5">+</label></div>
-                <input type="radio" name="ultra" id="ultra-5" value="5" aria-label="5" />
-                <div><label for="ultra-4">−</label><b>5</b><label for="ultra-6">+</label></div>
-                <input type="radio" name="ultra" id="ultra-6" value="6" aria-label="6" />
-                <div><label for="ultra-5">−</label><b>6</b><label for="ultra-7">+</label></div>
-                <input type="radio" name="ultra" id="ultra-7" value="7" aria-label="7" />
-                <div><label for="ultra-6">−</label><b>7</b><label for="ultra-8">+</label></div>
-                <input type="radio" name="ultra" id="ultra-8" value="8" aria-label="8" />
-                <div><label for="ultra-7">−</label><b>8</b><label for="ultra-9">+</label></div>
-                <input type="radio" name="ultra" id="ultra-9" value="9" aria-label="9" />
-                <div><label for="ultra-8">−</label><b>9</b><label for="ultra-10">+</label></div>
-                <input type="radio" name="ultra" id="ultra-10" value="10" aria-label="10" />
-                <div><label for="ultra-9">−</label><b>10</b><span>+</span></div>
-              </div>
-
-              <strong class="line__price money"></strong>
-              <label class="line__remove"
-                ><input type="checkbox" aria-label="Удалить Футболка Ultra Unbothered" />×</label
-              >
-            </article>
-            <div class="lines__back">
-              <a href="catalog.html">←　ПРОДОЛЖИТЬ ПОКУПКИ</a
-              ><span>Бесплатная примерка перед покупкой и безопасная оплата</span>
-            </div>
+          <section class="lines" aria-label="Товары в заказе">
+            <div class="lines__list"></div>
           </section>
           <section class="order">
-            <h2>СУММА ЗАКАЗА</h2>
             <div class="order__row">
-              <span class="order__regular">Товары (<span class="amount"></span> шт.)</span
-              ><span class="review__only">Товары на сумму</span><b class="money"></b>
+              <span class="order__regular">Товары (<span class="amount">0</span> шт.)</span
+              ><span class="review__only">Товары на сумму</span><b id="subtotal"></b>
             </div>
             <div class="order__row order__row--shipping">
               <span>Доставка<span class="mobile"> с примеркой</span></span
@@ -757,7 +152,7 @@
               ><b>0 ₽</b>
             </div>
             <div class="order__promo">
-              <input type="text" placeholder="Промокод" aria-label="Промокод" /><button
+              <input type="text" placeholder="Промокод" aria-label="Промокод" disabled /><button
                 type="button"
                 disabled
                 aria-label="Применить промокод"
@@ -768,13 +163,13 @@
             <div class="order__total">
               <div class="order__row">
                 <span class="order__regular">ИТОГО</span><span class="review__only">Итоговая стоимость:</span
-                ><strong class="money"></strong>
+                ><strong id="total"></strong>
               </div>
               <p>Включая НДС и фирменную упаковку Urban Drift</p>
             </div>
-            <button class="button review__pay" type="submit" form="order-form" disabled>
+            <button class="button review__pay" type="submit" form="order-form">
               <span class="review__online">ОПЛАТИТЬ<span class="desktop"> ЗАКАЗ</span></span
-              ><span class="review__later">ПОДТВЕРДИТЬ ЗАКАЗ</span> · <span class="money"></span>
+              ><span class="review__later">ПОДТВЕРДИТЬ ЗАКАЗ</span> · <span id="pay-total"></span>
             </button>
             <p class="review__status" role="status"></p>
             <p class="review__terms">
@@ -783,16 +178,20 @@
               <u>публичной оферты</u><span class="desktop"> и <u>политикой конфиденциальности</u></span
               >.
             </p>
-            <p class="order__drop">Дроп №03<br />Urban Drift</p>
           </section>
         </div>
       </div>
-      <section class="empty">
-        <img src="assets/images/icons/sad.svg" alt="" />
-        <h2>Корзина пока пуста</h2>
-        <p>Выбери вещи в каталоге и добавь их в корзину.</p>
-        <a href="catalog.html" class="button">ПЕРЕЙТИ В КАТАЛОГ　↗</a>
-      </section>
+      <template id="cart-line">
+        <article class="line">
+          <a class="line__image"><img alt="" /></a>
+          <div class="line__desc">
+            <h2><a class="line__name"></a></h2>
+            <p><span class="desktop">Цвет: </span><span class="line__color"></span>　·　Размер <span class="line__size"></span></p>
+          </div>
+          <div class="stepper"><div><b class="line__qty"></b></div></div>
+          <strong class="line__price"></strong>
+        </article>
+      </template>
     </main>
     <footer class="footer">
       <div class="wrap">
@@ -814,14 +213,14 @@
           </div>
           <div class="footer__column">
             <h3>ПОМОЩЬ</h3>
-            <a href="products/product.html#sizes">Размерная сетка</a>
+            <a href="product.html?id=starblazer#sizes">Размерная сетка</a>
             <a href="index.html#faq">Уход за вещами</a>
             <a href="index.html#delivery">Возврат и обмен</a>
             <span>Политика конфиденциальности</span>
           </div>
         </nav>
         <div class="footer__help mobile">
-          <a href="products/product.html#sizes">Размерная сетка</a>　·　<a href="index.html#delivery">Возврат и обмен</a>
+          <a href="product.html?id=starblazer#sizes">Размерная сетка</a>　·　<a href="index.html#delivery">Возврат и обмен</a>
         </div>
         <p class="footer__brand">URBAN DRIFT</p>
         <div class="footer__bottom">

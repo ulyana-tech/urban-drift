@@ -1,14 +1,6 @@
-/* Один набор товаров и расчётов используется на обоих шагах */
-.checkout-anchor {
-  position: absolute;
-  top: 0;
-  left: 0;
-  scroll-margin-top: 3000px;
-}
 .review {
   display: contents;
 }
-.route,
 .checkout-intro,
 .checkout-fields,
 .review__top,
@@ -18,24 +10,18 @@
 .review__later {
   display: none;
 }
-body:not(:has(.line:target, .line .checkout-anchor:target)) .route--default {
-  display: inline-flex;
-}
-.basket:is(.basket--checkout, :has(.checkout-anchor:target)) {
+.basket--checkout {
   --secondary: #a5aab3;
   --input: #262a31;
   padding-block: 64px 128px;
   > .heading,
   .lines__back,
   .lines__head,
-  .line__buy,
   .line__remove,
   .order h2,
   .order .order__checkout,
   .order__drop,
-  .order__total p,
-  .stepper label,
-  .stepper span {
+  .order__total p {
     display: none;
   }
   .basket__body {
@@ -447,7 +433,7 @@ body:not(:has(.line:target, .line .checkout-anchor:target)) .route--default {
   color: var(--lime);
 }
 @media (min-width: 761px) {
-  .basket:is(.basket--checkout, :has(.checkout-anchor:target)) {
+  .basket--checkout {
     .order .order__regular,
     .order__row--shipping b .desktop {
       display: none;
@@ -475,7 +461,7 @@ body:not(:has(.line:target, .line .checkout-anchor:target)) .route--default {
     gap: 5px;
     font-size: 12px;
   }
-  .basket:is(.basket--checkout, :has(.checkout-anchor:target)) {
+  .basket--checkout {
     .basket__body {
       gap: 22px;
     }
@@ -494,17 +480,17 @@ body:not(:has(.line:target, .line .checkout-anchor:target)) .route--default {
   }
 }
 @media (min-width: 761px) and (max-width: 1020px) {
-  .basket:is(.basket--checkout, :has(.checkout-anchor:target)) .basket__body {
+  .basket--checkout .basket__body {
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  .basket:is(.basket--checkout, :has(.checkout-anchor:target)) .review {
+  .basket--checkout .review {
     transform: none;
     min-height: 0;
   }
 }
 @media (max-width: 760px) {
-  .basket:is(.basket--checkout, :has(.checkout-anchor:target)) {
+  .basket--checkout {
     padding-block: 28px;
     .basket__body {
       grid-template-columns: minmax(0, 1fr);
@@ -733,7 +719,7 @@ body:not(:has(.line:target, .line .checkout-anchor:target)) .route--default {
 }
 
 @media (min-width: 761px) and (max-width: 1260px) {
-  .basket:is(.basket--checkout, :has(.checkout-anchor:target)) .review::before {
+  .basket--checkout .review::before {
     width: 72px;
     height: 72px;
     top: -47px;
@@ -741,15 +727,9 @@ body:not(:has(.line:target, .line .checkout-anchor:target)) .route--default {
   }
 }
 @media (min-width: 761px) {
-  .basket:is(.basket--checkout, :has(.checkout-anchor:target)) .review__edit {
+  .basket--checkout .review__edit {
     margin-right: 8px;
   }
-}
-
-/* Изменённые параметры сохраняются при оформлении в том же документе. */
-.basket:not(:has(.lines :checked:not(:default))) .local-checkout,
-.basket:has(.lines :checked:not(:default)) a[href^="checkout.html"] {
-  display: none !important;
 }
 
 .field__error,
@@ -759,7 +739,7 @@ body:not(:has(.line:target, .line .checkout-anchor:target)) .route--default {
 }
 .field__error:empty,
 .review__status:empty,
-.basket:not(.basket--checkout):not(:has(.checkout-anchor:target)) .review__status {
+.basket:not(.basket--checkout) .review__status {
   display: none;
 }
 .review__status {

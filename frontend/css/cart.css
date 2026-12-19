@@ -1,30 +1,3 @@
-/* Расчёт количества и стоимости для локального макета */
-body {
-  --q0: 1;
-  --q1: 1;
-  --q2: 1;
-  --single: 1;
-  --count: calc(var(--q0) + var(--q1) + var(--q2));
-  --sum: calc(
-    var(--price-owners) * var(--q0) + var(--price-taji) * var(--q1) + var(--price-starblazer) * var(--q2)
-  );
-}
-body:has(.line:target, .line .checkout-anchor:target) {
-  --count: var(--single);
-  --sum: calc(var(--unit) * var(--single));
-}
-body:has(.line:target .line__remove :checked) {
-  --count: 0;
-}
-.line {
-  --qty: 1;
-  --sum: calc(var(--unit) * var(--qty));
-  scroll-margin-top: 400px;
-}
-.amount::before {
-  counter-reset: count var(--count);
-  content: counter(count);
-}
 .header__cart {
   gap: 4px;
 }
@@ -42,8 +15,8 @@ body:has(.line:target .line__remove :checked) {
   align-items: start;
   gap: min(5vw, 64px);
 }
-.basket:has(.basket__body) {
-  padding-bottom: 131px;
+.lines__list {
+  display: contents;
 }
 .lines {
   display: grid;
@@ -72,7 +45,7 @@ body:has(.line:target .line__remove :checked) {
 }
 .line {
   padding: 26px;
-  grid-template-columns: 96px 1fr 104px 86px minmax(98px, 1fr) 30px;
+  grid-template-columns: 96px 1fr 104px minmax(98px, 1fr) 30px;
   gap: 8px;
   border-radius: 32px;
   background: #1c1f25;
@@ -83,12 +56,6 @@ body:has(.line:target .line__remove :checked) {
   object-fit: contain;
   background: #f5f5f5;
   border-radius: 24px;
-}
-#taji img {
-  background: #e4e6e5;
-}
-#starblazer img {
-  background: #dadee1;
 }
 .line__desc {
   margin-left: 8px;
@@ -126,29 +93,19 @@ body:has(.line:target .line__remove :checked) {
   padding: 4px 8px;
   position: relative;
 }
-.stepper input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(50%);
-}
 .stepper div {
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 14px;
 }
-.stepper :checked + div {
-  display: flex;
-}
-.stepper label,
-.stepper span {
+.stepper button {
   cursor: pointer;
   width: 28px;
   text-align: center;
   line-height: 28px;
 }
-.stepper span {
+.stepper button:disabled {
   opacity: 0.6;
   cursor: default;
 }
@@ -156,7 +113,6 @@ body:has(.line:target .line__remove :checked) {
 .line__remove:focus-within {
   outline: 2px solid var(--pink);
 }
-.line__buy,
 .lines__back a {
   color: var(--lime);
   border: 2px solid;
@@ -184,15 +140,6 @@ body:has(.line:target .line__remove :checked) {
   text-align: center;
   font-size: 20px;
   cursor: pointer;
-}
-.line__remove input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  cursor: pointer;
-  opacity: 0;
 }
 .line__remove:hover {
   color: var(--pink);
@@ -344,28 +291,6 @@ body:has(.line:target .line__remove :checked) {
     bold 13px/18px Inter,
     sans-serif;
 }
-/* По ссылке товара отображается одна позиция, из шапки — три */
-.lines:not(:has(:target)) .line:nth-of-type(n + 4),
-.lines:has(.line:target) .line:not(:target),
-.lines:has(.checkout-anchor:target) .line:not(:has(.checkout-anchor:target)),
-.line:has(.line__remove :checked),
-.basket__body + .empty {
-  display: none;
-}
-.basket:has(.line:target .line__remove :checked) .basket__body,
-.basket:not(:has(.line:target)):has(#owners .line__remove :checked):has(#taji .line__remove :checked):has(
-    #starblazer .line__remove :checked
-  )
-  .basket__body {
-  display: none;
-}
-.basket:has(.line:target .line__remove :checked) .empty,
-.basket:not(:has(.line:target)):has(#owners .line__remove :checked):has(#taji .line__remove :checked):has(
-    #starblazer .line__remove :checked
-  )
-  .empty {
-  display: grid;
-}
 @media (min-width: 761px) and (max-width: 1240px) {
   .basket__body {
     gap: 24px;
@@ -380,9 +305,6 @@ body:has(.line:target .line__remove :checked) {
   }
   .line__desc {
     min-width: 0;
-  }
-  .line__buy {
-    display: none;
   }
   .lines__back span {
     display: none;
@@ -400,8 +322,7 @@ body:has(.line:target .line__remove :checked) {
   }
 }
 @media (max-width: 760px) {
-  .basket,
-  .basket:has(.basket__body) {
+  .basket {
     padding: 28px 0;
   }
   .basket .heading {
@@ -412,7 +333,6 @@ body:has(.line:target .line__remove :checked) {
     gap: 18px;
   }
   .lines__head,
-  .line__buy,
   .lines__back span,
   .order::before,
   .order__drop,
@@ -467,8 +387,7 @@ body:has(.line:target .line__remove :checked) {
     width: 59px;
     margin-left: 6px;
   }
-  .stepper label,
-  .stepper span {
+  .stepper button {
     width: 21px;
   }
   .stepper div {
@@ -577,232 +496,16 @@ body:has(.line:target .line__remove :checked) {
     min-height: 572px;
   }
 }
-@media (min-width: 761px) {
-  .basket:has(.line:target .line__remove :checked),
-  .basket:not(:has(.line:target)):has(#owners .line__remove :checked):has(#taji .line__remove :checked):has(
-      #starblazer .line__remove :checked
-    ) {
-    min-height: 0;
-    padding-bottom: 164px;
-  }
-}
 .line select option {
   color: white;
   background: var(--ink);
 }
-body:has(#owners:target, #checkout-owners:target) {
-  --unit: var(--price-owners);
-}
-body:has(#taji:target, #checkout-taji:target) {
-  --unit: var(--price-taji);
-}
-body:has(#starblazer:target, #checkout-starblazer:target) {
-  --unit: var(--price-starblazer);
-}
-body:has(#cargo:target, #checkout-cargo:target) {
-  --unit: var(--price-cargo);
-}
-body:has(#script:target, #checkout-script:target) {
-  --unit: var(--price-script);
-}
-body:has(#denim:target, #checkout-denim:target) {
-  --unit: var(--price-denim);
-}
-body:has(#reflect:target, #checkout-reflect:target) {
-  --unit: var(--price-reflect);
-}
-body:has(#irwin:target, #checkout-irwin:target) {
-  --unit: var(--price-irwin);
-}
-body:has(#firebird:target, #checkout-firebird:target) {
-  --unit: var(--price-firebird);
-}
-body:has(#track:target, #checkout-track:target) {
-  --unit: var(--price-track);
-}
-body:has(#fleece:target, #checkout-fleece:target) {
-  --unit: var(--price-fleece);
-}
-body:has(#ultra:target, #checkout-ultra:target) {
-  --unit: var(--price-ultra);
-}
-.line:has([value="2"]:checked) {
-  --qty: 2;
-}
-body:has(.line:target [value="2"]:checked, .checkout-anchor:target ~ .stepper [value="2"]:checked) {
-  --single: 2;
-}
-body:has(#owners [value="2"]:checked) {
-  --q0: 2;
-}
-body:has(#taji [value="2"]:checked) {
-  --q1: 2;
-}
-body:has(#starblazer [value="2"]:checked) {
-  --q2: 2;
-}
-.line:has([value="3"]:checked) {
-  --qty: 3;
-}
-body:has(.line:target [value="3"]:checked, .checkout-anchor:target ~ .stepper [value="3"]:checked) {
-  --single: 3;
-}
-body:has(#owners [value="3"]:checked) {
-  --q0: 3;
-}
-body:has(#taji [value="3"]:checked) {
-  --q1: 3;
-}
-body:has(#starblazer [value="3"]:checked) {
-  --q2: 3;
-}
-.line:has([value="4"]:checked) {
-  --qty: 4;
-}
-body:has(.line:target [value="4"]:checked, .checkout-anchor:target ~ .stepper [value="4"]:checked) {
-  --single: 4;
-}
-body:has(#owners [value="4"]:checked) {
-  --q0: 4;
-}
-body:has(#taji [value="4"]:checked) {
-  --q1: 4;
-}
-body:has(#starblazer [value="4"]:checked) {
-  --q2: 4;
-}
-.line:has([value="5"]:checked) {
-  --qty: 5;
-}
-body:has(.line:target [value="5"]:checked, .checkout-anchor:target ~ .stepper [value="5"]:checked) {
-  --single: 5;
-}
-body:has(#owners [value="5"]:checked) {
-  --q0: 5;
-}
-body:has(#taji [value="5"]:checked) {
-  --q1: 5;
-}
-body:has(#starblazer [value="5"]:checked) {
-  --q2: 5;
-}
-.line:has([value="6"]:checked) {
-  --qty: 6;
-}
-body:has(.line:target [value="6"]:checked, .checkout-anchor:target ~ .stepper [value="6"]:checked) {
-  --single: 6;
-}
-body:has(#owners [value="6"]:checked) {
-  --q0: 6;
-}
-body:has(#taji [value="6"]:checked) {
-  --q1: 6;
-}
-body:has(#starblazer [value="6"]:checked) {
-  --q2: 6;
-}
-.line:has([value="7"]:checked) {
-  --qty: 7;
-}
-body:has(.line:target [value="7"]:checked, .checkout-anchor:target ~ .stepper [value="7"]:checked) {
-  --single: 7;
-}
-body:has(#owners [value="7"]:checked) {
-  --q0: 7;
-}
-body:has(#taji [value="7"]:checked) {
-  --q1: 7;
-}
-body:has(#starblazer [value="7"]:checked) {
-  --q2: 7;
-}
-.line:has([value="8"]:checked) {
-  --qty: 8;
-}
-body:has(.line:target [value="8"]:checked, .checkout-anchor:target ~ .stepper [value="8"]:checked) {
-  --single: 8;
-}
-body:has(#owners [value="8"]:checked) {
-  --q0: 8;
-}
-body:has(#taji [value="8"]:checked) {
-  --q1: 8;
-}
-body:has(#starblazer [value="8"]:checked) {
-  --q2: 8;
-}
-.line:has([value="9"]:checked) {
-  --qty: 9;
-}
-body:has(.line:target [value="9"]:checked, .checkout-anchor:target ~ .stepper [value="9"]:checked) {
-  --single: 9;
-}
-body:has(#owners [value="9"]:checked) {
-  --q0: 9;
-}
-body:has(#taji [value="9"]:checked) {
-  --q1: 9;
-}
-body:has(#starblazer [value="9"]:checked) {
-  --q2: 9;
-}
-.line:has([value="10"]:checked) {
-  --qty: 10;
-}
-body:has(.line:target [value="10"]:checked, .checkout-anchor:target ~ .stepper [value="10"]:checked) {
-  --single: 10;
-}
-body:has(#owners [value="10"]:checked) {
-  --q0: 10;
-}
-body:has(#taji [value="10"]:checked) {
-  --q1: 10;
-}
-body:has(#starblazer [value="10"]:checked) {
-  --q2: 10;
-}
-body:has(#owners .line__remove :checked) {
-  --q0: 0;
-}
-body:has(#taji .line__remove :checked) {
-  --q1: 0;
-}
-body:has(#starblazer .line__remove :checked) {
-  --q2: 0;
-}
-body:has(:where(#owners:target, #checkout-owners:target)) .route--owners {
-  display: inline-flex;
-}
-body:has(:where(#taji:target, #checkout-taji:target)) .route--taji {
-  display: inline-flex;
-}
-body:has(:where(#starblazer:target, #checkout-starblazer:target)) .route--starblazer {
-  display: inline-flex;
-}
-body:has(:where(#cargo:target, #checkout-cargo:target)) .route--cargo {
-  display: inline-flex;
-}
-body:has(:where(#script:target, #checkout-script:target)) .route--script {
-  display: inline-flex;
-}
-body:has(:where(#denim:target, #checkout-denim:target)) .route--denim {
-  display: inline-flex;
-}
-body:has(:where(#reflect:target, #checkout-reflect:target)) .route--reflect {
-  display: inline-flex;
-}
-body:has(:where(#irwin:target, #checkout-irwin:target)) .route--irwin {
-  display: inline-flex;
-}
-body:has(:where(#firebird:target, #checkout-firebird:target)) .route--firebird {
-  display: inline-flex;
-}
-body:has(:where(#track:target, #checkout-track:target)) .route--track {
-  display: inline-flex;
-}
-body:has(:where(#fleece:target, #checkout-fleece:target)) .route--fleece {
-  display: inline-flex;
-}
-body:has(:where(#ultra:target, #checkout-ultra:target)) .route--ultra {
-  display: inline-flex;
+.line .dropdown__button {
+  padding: 0;
+  font: inherit;
+  color: white;
+}
+.line .dropdown__list {
+  left: 0;
+  right: auto;
 }

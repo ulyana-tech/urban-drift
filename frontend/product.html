@@ -1,0 +1,184 @@
+<!doctype html>
+
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Товар — Urban Drift</title>
+    <link href="assets/images/icons/mark.svg" rel="icon" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/currency.css" rel="stylesheet" />
+    <link href="css/cards.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/product.css" rel="stylesheet" />
+    <script defer src="js/currency.js"></script>
+    <script defer src="js/common.js"></script>
+    <script defer src="js/product.js"></script>
+  </head>
+  <body>
+    <header class="header" id="top">
+      <a class="logo" aria-label="Urban Drift — Главная" href="index.html"><span class="logo__mark">UD</span> URBAN DRIFT</a>
+      <nav aria-label="Основная навигация" class="header__nav">
+        <a href="catalog.html">КАТАЛОГ</a> <a href="index.html#about">О НАС</a>
+        <a href="index.html#delivery">ДОСТАВКА</a>
+        <a href="contacts.html">КОНТАКТЫ</a>
+      </nav>
+      <div class="header__actions">
+        <a class="header__account" aria-label="Личный кабинет" href="account.html"></a>
+        <a aria-label="Поиск" class="header__search" href="catalog.html#search">ПОИСК</a>
+        <a class="header__cart button" href="cart.html">КОРЗИНА · <span class="cart-count">0</span></a>
+        <button type="button" class="header__toggle" aria-controls="menu" aria-label="Открыть меню" popovertarget="menu"></button>
+      </div>
+      <nav aria-label="Мобильное меню" class="menu" id="menu" popover>
+        <div class="menu__top">
+          <a class="logo" aria-label="Urban Drift — Главная" href="index.html"><span class="logo__mark">UD</span> URBAN DRIFT</a>
+          <button type="button" class="menu__close" aria-label="Закрыть меню" popovertarget="menu" popovertargetaction="hide"></button>
+        </div>
+        <div class="menu__links">
+          <a href="catalog.html">Каталог</a>
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#delivery">Доставка</a>
+          <a href="contacts.html">Контакты</a>
+          <a href="account.html">Личный кабинет</a>
+        </div>
+        <a class="menu__cart button" href="cart.html">КОРЗИНА · <span class="cart-count">0</span></a>
+      </nav>
+    </header>
+    <main class="item wrap item--model">
+      <p class="load-error" id="product-error" hidden></p>
+      <div id="product" hidden>
+        <nav aria-label="Путь к товару" class="crumbs">
+          <a href="catalog.html">←　Каталог</a> /
+          <a id="crumb-category"></a>
+          <span class="crumbs__current" aria-current="page"></span>
+        </nav>
+        <div class="item__layout">
+          <div aria-label="Фотографии модели" class="gallery" role="radiogroup"></div>
+          <section class="purchase">
+            <p class="purchase__collection">STREET COLLECTION №03</p>
+            <h1 class="purchase__title"></h1>
+            <div class="price"><strong id="price"></strong><del id="old-price" hidden></del><span id="stock">В НАЛИЧИИ</span></div>
+            <div class="specs">
+              <div class="specs__row" id="quantity">
+                Количество
+                <div aria-label="Количество" class="quantity">
+                  <div class="quantity__row">
+                    <button type="button" id="qty-minus" aria-label="Меньше">−</button>
+                    <b id="qty">1</b>
+                    <button type="button" id="qty-plus" aria-label="Больше">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="specs__row specs__row--size">
+                Размер
+                <div aria-label="Размер" class="choices" role="radiogroup"></div>
+              </div>
+              <div class="specs__row specs__row--fabric"><span id="spec-1"></span> <b id="spec-1-value"></b></div>
+              <div class="specs__row"><span id="spec-2"></span> <b id="spec-2-value"></b></div>
+              <div class="specs__color"><span>Цвет</span><small>Один оттенок</small><b id="color"></b></div>
+            </div>
+            <button class="purchase__buy button" type="button" id="buy">
+              В КОРЗИНУ · <span class="purchase__sum"></span>
+            </button>
+            <a class="purchase__buy button" id="more" hidden></a>
+            <p class="field__error" id="buy-error" role="alert"></p>
+            <div class="purchase__benefits">
+              <span>Бесплатная примерка при доставке</span><span>Возврат в течение 14 дней</span>
+            </div>
+            <div class="info">
+              <details open>
+                <summary>Описание</summary>
+                <p id="description"></p>
+              </details>
+              <details>
+                <summary>Уход</summary>
+                <p id="care"></p>
+              </details>
+              <details>
+                <summary>Доставка и возврат</summary>
+                <p>
+                  При курьерской доставке можно примерить вещи перед оплатой. На возврат или обмен есть 14 дней.
+                  <a href="index.html#delivery">Подробнее о доставке</a>
+                </p>
+              </details>
+            </div>
+          </section>
+        </div>
+
+        <section class="guide" id="sizes">
+          <h2>РАЗМЕРНАЯ СЕТКА</h2>
+          <div class="chart">
+            <table>
+              <caption>
+                Таблица соответствия, см
+              </caption>
+              <thead>
+                <tr></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p>Если вы между размерами, берите больший.</p>
+          </div>
+          <form class="finder" novalidate aria-labelledby="finder-title">
+            <h3 id="finder-title">ПОДОБРАТЬ РАЗМЕР</h3>
+            <button class="finder__button button" type="submit">ПОДОБРАТЬ</button>
+            <output aria-live="polite"></output>
+          </form>
+        </section>
+        <section class="related">
+          <h2>ВАМ <span class="desktop">ТАКЖЕ </span>МОЖЕТ ПОНРАВИТЬСЯ</h2>
+          <input aria-label="Переключить подборку" class="visually-hidden" id="slide" type="checkbox" />
+          <div class="related__controls">
+            <label aria-label="Назад" for="slide">←</label><label aria-label="Вперёд" for="slide">→</label>
+          </div>
+          <div class="related__grid product-grid"></div>
+          <template id="product-card">
+            <article class="product">
+              <img alt="" class="product__image" loading="lazy" />
+              <span class="product__tag"></span>
+              <h3 class="product__name"><a class="product__link"></a></h3>
+              <strong class="product__price"></strong>
+              <button class="product__button button mobile" type="button">В КОРЗИНУ</button>
+            </article>
+          </template>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <nav class="footer__top" aria-label="Разделы сайта">
+          <p class="footer__intro">Городская одежда для движения. Дропы ограниченными сериями.</p>
+          <div class="footer__column">
+            <h3>МАГАЗИН</h3>
+            <a href="catalog.html#hoodies">Худи</a>
+            <a href="catalog.html#pants">Брюки и джинсы</a>
+            <a href="catalog.html#outerwear">Верхняя одежда</a>
+            <a href="catalog.html#shirts">Футболки</a>
+          </div>
+          <div class="footer__column">
+            <h3>КОМПАНИЯ</h3>
+            <a href="index.html#about">О нас</a>
+            <a href="index.html#delivery">Доставка</a>
+            <a href="index.html#faq">FAQ</a>
+            <a href="contacts.html">Контакты</a>
+          </div>
+          <div class="footer__column">
+            <h3>ПОМОЩЬ</h3>
+            <a href="#sizes">Как выбрать размер</a>
+            <a href="index.html#faq">Уход за вещами</a>
+            <a href="index.html#delivery">Возврат и обмен</a>
+            <span>Политика конфиденциальности</span>
+          </div>
+        </nav>
+        <div class="footer__help mobile">
+          <a href="#sizes">Как выбрать размер</a>　·　<a href="index.html#delivery">Возврат и обмен</a>
+        </div>
+        <p class="footer__brand">URBAN DRIFT</p>
+        <div class="footer__bottom">
+          <p>© 2026 URBAN DRIFT<span class="desktop">. Все права защищены.</span></p>
+          <span class="desktop">VK　·　Telegram　·　Instagram</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

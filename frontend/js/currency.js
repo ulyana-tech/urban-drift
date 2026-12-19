@@ -1,5 +1,18 @@
 "use strict";
 
+let currencyFormat = null;
+
+function formatPrice(rubles) {
+  if (currencyFormat) return currencyFormat(rubles);
+  return rubles.toLocaleString("ru-RU") + " ₽";
+}
+
+function updatePrices() {
+  for (const node of document.querySelectorAll("[data-rub]")) {
+    node.textContent = (node.dataset.prefix || "") + formatPrice(Number(node.dataset.rub));
+  }
+}
+
 (() => {
   const endpoint = "https://www.cbr-xml-daily.ru/daily_json.js";
   const selector = document.createElement("select");
@@ -7,7 +20,7 @@
   selector.setAttribute("aria-label", "Валюта цен");
   for (const [code, symbol] of Object.entries({ RUB: "₽", USD: "$", EUR: "€" })) {
     const option = new Option(symbol, code);
-    option.setAttribute("aria-label", code);
+    option.dataset.hint = code;
     selector.add(option);
   }
   document.querySelector(".header__actions").prepend(selector);
@@ -16,45 +29,19 @@
   notice.setAttribute("role", "status");
   document.querySelector(".header").after(notice);
 
-  // Запоминаем рублёвые цены до того, как фильтр уберёт часть карточек из DOM.
-  const prices = new Map();
-  const nodes = document.querySelectorAll(
-    ".product__price, .category__price, .price strong, .price del, .order__row b, .money, .purchase__sum"
-  );
-  for (const node of nodes) {
-    if (node.matches(".money, .purchase__sum") || node.textContent.includes("₽")) {
-      prices.set(node, node.textContent);
-    }
-  }
-
   let data;
   let controller;
-  let format;
-  function updatePrices() {
-    document.body.classList.toggle("currency-active", Boolean(format));
-    for (const [node, original] of prices) {
-      if (!format) node.textContent = original;
-      else if (node.matches(".money, .purchase__sum")) {
-        const total = getComputedStyle(node).getPropertyValue("--rub-total");
-        node.textContent = format(Number(total));
-      } else {
-        node.textContent = original.replace(/\d[\d\s]*₽/, (text) => format(Number(text.replace(/\D/g, ""))));
-      }
-    }
-  }
 
   function saveChoice(code) {
     try {
       sessionStorage.setItem("urban-drift-currency", code);
-    } catch {
-      // В приватном режиме выбор может действовать только на текущей странице.
-    }
+    } catch {}
   }
 
   async function changeCurrency() {
     controller?.abort();
     const code = selector.value;
-    format = null;
+    currencyFormat = null;
     updatePrices();
     notice.textContent = "";
     if (code === "RUB") {
@@ -81,7 +68,7 @@
         throw new Error("Некорректные данные курса");
       }
       const money = new Intl.NumberFormat("ru-RU", { style: "currency", currency: code });
-      format = (rubles) => money.format(rubles / rate);
+      currencyFormat = (rubles) => money.format(rubles / rate);
       updatePrices();
       const source = document.createElement("a");
       source.href = "https://www.cbr-xml-daily.ru/";
@@ -92,8 +79,9 @@
     } catch {
       if (request !== controller || selector.value !== code) return;
       data = null;
-      format = null;
+      currencyFormat = null;
       selector.value = "RUB";
+      refreshDropdown(selector);
       saveChoice("RUB");
       updatePrices();
       notice.textContent = "Курс недоступен. Цены в рублях. Выберите валюту ещё раз, чтобы повторить.";
@@ -103,20 +91,13 @@
   }
 
   selector.addEventListener("change", changeCurrency);
-  function refreshTotals() {
-    if (format) updatePrices();
-  }
-  document.addEventListener("change", (event) => {
-    if (event.target.matches('input[type="radio"], input[type="checkbox"]')) refreshTotals();
-  });
-  window.addEventListener("hashchange", refreshTotals);
-  function restoreCurrency() {
+  window.addEventListener("pageshow", () => {
     try {
       selector.value = sessionStorage.getItem("urban-drift-currency") || "RUB";
     } catch {
       selector.value = "RUB";
     }
+    refreshDropdown(selector);
     changeCurrency();
-  }
-  window.addEventListener("pageshow", restoreCurrency);
+  });
 })();

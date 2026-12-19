@@ -8,10 +8,10 @@
     <link href="assets/images/icons/mark.svg" rel="icon" />
     <link href="css/style.css" rel="stylesheet" />
     <link href="css/currency.css" rel="stylesheet" />
-    <script defer src="js/currency.js"></script>
     <link href="css/responsive.css" rel="stylesheet" />
     <link href="css/account.css" rel="stylesheet" />
-    <script defer src="js/account.js"></script>
+    <script defer src="js/currency.js"></script>
+    <script defer src="js/common.js"></script>
   </head>
   <body>
     <header class="header" id="top">
@@ -24,15 +24,22 @@
       <div class="header__actions">
         <a class="header__account" aria-label="Личный кабинет" href="account.html"></a>
         <a aria-label="Поиск" class="header__search" href="catalog.html#search">ПОИСК</a>
-        <a class="header__cart button" href="cart.html">КОРЗИНА · <span>3</span></a>
-        <a aria-label="Открыть меню" class="header__toggle" aria-controls="menu" href="#menu"></a>
+        <a class="header__cart button" href="cart.html">КОРЗИНА · <span class="cart-count">0</span></a>
+        <button type="button" class="header__toggle" aria-controls="menu" aria-label="Открыть меню" popovertarget="menu"></button>
       </div>
-      <nav aria-label="Мобильное меню" class="menu" id="menu">
-        <a aria-label="Закрыть меню" class="menu__close" href="#top">×</a>
-        <a href="account.html">ЛИЧНЫЙ КАБИНЕТ</a>
-        <a href="catalog.html">КАТАЛОГ</a> <a href="index.html#about">О НАС</a>
-        <a href="index.html#delivery">ДОСТАВКА</a>
-        <a href="contacts.html">КОНТАКТЫ</a>
+      <nav aria-label="Мобильное меню" class="menu" id="menu" popover>
+        <div class="menu__top">
+          <a class="logo" aria-label="Urban Drift — Главная" href="index.html"><span class="logo__mark">UD</span> URBAN DRIFT</a>
+          <button type="button" class="menu__close" aria-label="Закрыть меню" popovertarget="menu" popovertargetaction="hide"></button>
+        </div>
+        <div class="menu__links">
+          <a href="catalog.html">Каталог</a>
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#delivery">Доставка</a>
+          <a href="contacts.html">Контакты</a>
+          <a href="account.html">Личный кабинет</a>
+        </div>
+        <a class="menu__cart button" href="cart.html">КОРЗИНА · <span class="cart-count">0</span></a>
       </nav>
     </header>
     <main class="account wrap">
@@ -64,14 +71,14 @@
           </div>
           <div class="footer__column">
             <h3>ПОМОЩЬ</h3>
-            <a href="products/product.html#sizes">Размерная сетка</a>
+            <a href="product.html?id=starblazer#sizes">Размерная сетка</a>
             <a href="index.html#faq">Уход за вещами</a>
             <a href="index.html#delivery">Возврат и обмен</a>
             <span>Политика конфиденциальности</span>
           </div>
         </nav>
         <div class="footer__help mobile">
-          <a href="products/product.html#sizes">Размерная сетка</a>　·　<a href="index.html#delivery">Возврат и обмен</a>
+          <a href="product.html?id=starblazer#sizes">Размерная сетка</a>　·　<a href="index.html#delivery">Возврат и обмен</a>
         </div>
         <p class="footer__brand">URBAN DRIFT</p>
         <div class="footer__bottom">

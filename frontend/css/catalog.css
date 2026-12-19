@@ -88,9 +88,7 @@
 .filters__link:hover {
   box-shadow: inset 0 0 0 1px var(--lime);
 }
-.listing--interactive .filters__link[aria-current],
-.listing:not(.listing--interactive) .filters__link:target,
-.listing:not(.listing--interactive) .filters:not(:has(:target)) #all {
+.filters__link[aria-current] {
   background: var(--lime);
   color: var(--ink);
   border-color: var(--lime);
@@ -158,29 +156,10 @@
   background: var(--lime);
   color: var(--ink);
 }
-/* Без JavaScript остаются доступны категории и сортировка на CSS. */
-.listing:not(.listing--interactive):has(#hoodies:target) .product:not(.product--hoodies),
-.listing:not(.listing--interactive):has(#pants:target) .product:not(.product--pants),
-.listing:not(.listing--interactive):has(#outerwear:target) .product:not(.product--outerwear),
-.listing:not(.listing--interactive):has(#shirts:target) .product:not(.product--shirts),
-.listing:not(.listing--interactive):has(.filters__link:not(#all):target) .listing__more,
-.listing:not(.listing--interactive):not(:has(.filters__link:not(#all):target, :checked.listing__check)) .product--extra {
-  display: none;
-}
 .listing__more:not(:has(:checked)) span:last-child,
 .listing__more:has(:checked) span:first-of-type {
   display: none;
 }
-.listing:not(.listing--interactive):has([value="asc"]:checked) .product:not(.product--extra) {
-  order: var(--unit);
-}
-.listing:not(.listing--interactive):has([value="desc"]:checked) .product:not(.product--extra) {
-  order: calc(-1 * var(--unit));
-}
-.listing:not(.listing--interactive) .product.product--extra {
-  order: 99999;
-}
-
 .listing [hidden] {
   display: none;
 }
@@ -294,13 +273,10 @@
   .sorting:hover {
     box-shadow: none;
   }
-  .sorting::after {
-    content: "↓";
-    margin-left: 10px;
-    color: white;
+  .sorting .dropdown {
+    margin-left: auto;
   }
   .sorting__select {
-    margin-left: auto;
     color: white;
     font-weight: 700;
     text-align: right;
