@@ -128,37 +128,61 @@
     for (const form of [get("login"), get("register")]) {
       const isRegister = form.id === "register";
       const fields = Array.from(form.querySelectorAll("input"));
-      form.addEventListener("input", (event) => {
-        setError(event.target, "");
-        if (!isRegister) fields.forEach((input) => setError(input, ""));
-      });
+      const { email, password, repeat, first, last } = form.elements;
+      const submit = form.querySelector(".account__button");
+      const status = document.createElement("p");
+      status.className = "load-error";
+      status.setAttribute("role", "alert");
+      status.hidden = true;
+      submit.before(status);
+
+      function validate(input) {
+        const value = input.value.trim();
+        let message = "";
+        if (!value) {
+          message = "Заполни поле «" + input.labels[0].textContent + "»";
+        } else if (input === first || input === last) {
+          if ([...value].length > 50) message = "Максимум 50 символов";
+          else if (!/^\p{L}[\p{L}\p{M}]*(?:[ '’\-]\p{L}[\p{L}\p{M}]*)*$/u.test(value)) {
+            message = "Введи буквы. Между частями можно поставить пробел, дефис или апостроф";
+          }
+        } else if (input === email) {
+          if (input.validity.typeMismatch || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value) ||
+              value.startsWith(".") || value.includes("..") || value.includes(".@")) {
+            message = "Проверь почту. Пример — name@mail.ru";
+          }
+        } else if (input === password) {
+          if (isRegister && [...input.value].length < 8) message = "Пароль должен содержать минимум 8 символов";
+          else if (new TextEncoder().encode(input.value).length > 72) {
+            message = "Пароль слишком длинный. Максимум 72 байта в UTF-8";
+          }
+        } else if (input === repeat && input.value !== password.value) {
+          message = "Пароли не совпадают";
+        }
+        setError(input, message);
+      }
+
+      for (const input of fields) {
+        input.addEventListener("blur", () => {
+          if (input.getAttribute("aria-invalid") !== "true") validate(input);
+        });
+        input.addEventListener("input", () => {
+          status.hidden = true;
+          validate(input);
+          if (isRegister && input === password && repeat.value) validate(repeat);
+        });
+      }
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        const { email, password, repeat, first, last } = form.elements;
-        for (const input of fields) {
-          const label = input.labels[0].textContent;
-          setError(
-            input,
-            !input.value.trim()
-              ? "Заполни поле «" + label + "»"
-              : input.validity.typeMismatch
-                ? "Проверь адрес электронной почты"
-                : ""
-          );
-        }
-        if (isRegister && password.value && password.value.length < 8) {
-          setError(password, "Пароль должен быть не короче 8 символов");
-        }
-        if (isRegister && repeat.value && repeat.value !== password.value) {
-          setError(repeat, "Пароли не совпадают");
-        }
+        if (submit.disabled) return;
+        status.hidden = true;
+        fields.forEach(validate);
         const invalid = form.querySelector('[aria-invalid="true"]');
         if (invalid) {
           invalid.focus();
           return;
         }
 
-        const submit = form.querySelector(".account__button");
         submit.disabled = true;
         try {
           if (isRegister) {
@@ -184,9 +208,15 @@
             location.reload();
           }
         } catch (error) {
-          if (error.status === 409) setError(email, error.message);
-          else setError(password, error.message);
-          password.focus();
+          const field = error.status === 409 ? email :
+            { first_name: first, last_name: last, email, password }[error.field];
+          if (fields.includes(field)) {
+            setError(field, error.message);
+            field.focus();
+          } else {
+            status.hidden = false;
+            status.textContent = error.message;
+          }
         } finally {
           submit.disabled = false;
         }

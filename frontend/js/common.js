@@ -19,6 +19,7 @@ async function api(path, options = {}) {
   if (!response.ok) {
     const error = new Error(data && typeof data.detail === "string" ? data.detail : "Ошибка сервера");
     error.status = response.status;
+    error.field = data?.field;
     throw error;
   }
   return data;
