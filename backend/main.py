@@ -62,7 +62,7 @@ async def validation_error(request: Request, exc: RequestValidationError):
     if not fields:
         return JSONResponse(status_code=400, content={"detail": "Неверный формат запроса"})
     name = FIELD_NAMES.get(fields[-1], fields[-1])
-    return JSONResponse(status_code=422, content={"detail": f"Проверьте поле «{name}»"})
+    return JSONResponse(status_code=422, content={"detail": f"Проверьте поле «{name}»", "field": fields[-1]})
 
 
 def product_card(row):

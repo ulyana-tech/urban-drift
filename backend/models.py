@@ -1,33 +1,47 @@
+import unicodedata
 from typing import Literal
 
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
 
-class RegisterIn(BaseModel):
-    first_name: str = Field(max_length=50)
-    last_name: str = Field(max_length=50)
+class LoginIn(BaseModel):
     email: EmailStr
-    password: str = Field(min_length=8, max_length=72)
-
-    @field_validator("first_name", "last_name")
-    @classmethod
-    def not_empty(cls, value):
-        value = value.strip()
-        if not value:
-            raise ValueError("Поле не заполнено")
-        return value
+    password: str = Field(min_length=1, max_length=72)
 
     @field_validator("password")
     @classmethod
     def password_size(cls, value):
+        if not value.strip():
+            raise ValueError("Введите пароль")
         if len(value.encode()) > 72:
             raise ValueError("Пароль слишком длинный")
         return value
 
 
-class LoginIn(BaseModel):
-    email: EmailStr
-    password: str = Field(min_length=1, max_length=72)
+class RegisterIn(LoginIn):
+    first_name: str = Field(max_length=50)
+    last_name: str = Field(max_length=50)
+    password: str = Field(min_length=8, max_length=72)
+
+    @field_validator("first_name", "last_name", mode="before")
+    @classmethod
+    def validate_name(cls, value):
+        if not isinstance(value, str):
+            raise ValueError("Введите текст")
+        value = value.strip()
+        need_letter = True
+        for char in value:
+            if char.isalpha():
+                need_letter = False
+            elif not need_letter and unicodedata.category(char).startswith("M"):
+                continue
+            elif not need_letter and char in " -'’":
+                need_letter = True
+            else:
+                raise ValueError("Проверьте написание имени или фамилии")
+        if need_letter:
+            raise ValueError("Ожидается буква")
+        return value
 
 
 class OrderItemIn(BaseModel):
