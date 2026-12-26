@@ -47,13 +47,19 @@ class RegisterIn(LoginIn):
 class OrderItemIn(BaseModel):
     product_id: int = Field(ge=1)
     size: str = Field(min_length=1, max_length=10)
-    quantity: int = Field(ge=1, le=10)
+    quantity: int = Field(strict=True, ge=1, le=10)
 
 
 class OrderIn(BaseModel):
     recipient: str = Field(min_length=3, max_length=100)
-    phone: str = Field(pattern=r"^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$")
-    email: EmailStr
+    phone: str = Field(pattern=r"^\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}$")
+    cart_owner: int | None = None
     address: str = Field(min_length=8, max_length=200)
     payment: Literal["card", "sbp", "later"]
     items: list[OrderItemIn] = Field(min_length=1, max_length=20)
+
+
+class CartIn(BaseModel):
+    owner: int
+    previous: list[OrderItemIn] = Field(max_length=100)
+    items: list[OrderItemIn] = Field(max_length=100)

@@ -26,6 +26,12 @@
     showBasketError(error);
     return;
   }
+  if (lines.length > 20 || serverCart?.owner !== user.id) {
+    sessionStorage.setItem(NOTICE_KEY, lines.length > 20 ?
+      "В один заказ входит до 20 позиций. Уменьшите корзину." : "Аккаунт изменился. Проверьте корзину.");
+    location.replace("cart.html");
+    return;
+  }
   if (!lines.length) {
     location.replace("cart.html");
     return;
@@ -69,7 +75,7 @@
         }
         break;
       case "phone":
-        if (!/^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/.test(formatPhone(value))) {
+        if (!/^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/.test(value)) {
           return "Введите телефон в формате +7 (999) 123-45-67.";
         }
         break;
@@ -131,15 +137,14 @@
       const order = await api("/api/orders", {
         method: "POST",
         body: {
+          cart_owner: user.id,
           recipient: form.elements.recipient.value.trim(),
           phone: phone.value,
-          email: form.elements.email.value.trim(),
           address: form.elements.address.value.trim(),
           payment: payment.value,
           items: lines.map((line) => ({ product_id: line.id, size: line.size, quantity: line.qty })),
         },
       });
-      saveCart([]);
       location.replace("success.html?order=" + order.id);
     } catch (error) {
       if (error.status === 401) {

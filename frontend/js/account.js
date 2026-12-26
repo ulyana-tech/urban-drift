@@ -84,6 +84,25 @@
       button.setAttribute("aria-expanded", String(open));
       button.textContent = open ? "СВЕРНУТЬ　↑" : "ПОДРОБНЕЕ　↓";
     });
+    find("h2 b").textContent = { new: "Новый", cancelled: "Отменён", processing: "В обработке" }[order.status];
+    if (order.status === "new") {
+      const cancel = document.createElement("button");
+      cancel.className = "button account__button order__cancel";
+      cancel.textContent = "ОТМЕНИТЬ ЗАКАЗ";
+      cancel.addEventListener("click", async () => {
+        if (!confirm("Отменить заказ № " + order.id + "?")) return;
+        cancel.disabled = true;
+        try {
+          await api("/api/orders/" + order.id + "/cancel", { method: "POST" });
+          find("h2 b").textContent = "Отменён";
+          cancel.remove();
+        } catch (error) {
+          alert(error.message);
+          cancel.disabled = false;
+        }
+      });
+      card.append(cancel);
+    }
     get("orders").append(card);
   }
 

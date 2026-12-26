@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 
 from auth import check_password, create_session, current_user, delete_session, hash_password
 from database import BASE_DIR, get_db, init_db
-from models import LoginIn, OrderIn, RegisterIn
+from models import CartIn, LoginIn, OrderIn, RegisterIn
 from seed import seed
 
 FRONTEND_DIR = Path(os.getenv("FRONTEND_DIR", BASE_DIR.parent / "frontend"))
@@ -65,7 +65,7 @@ async def validation_error(request: Request, exc: RequestValidationError):
     return JSONResponse(status_code=422, content={"detail": f"Проверьте поле «{name}»", "field": fields[-1]})
 
 
-def product_card(row):
+def product_card(row, db):
     return {
         "id": row["id"],
         "slug": row["slug"],
@@ -76,6 +76,7 @@ def product_card(row):
         "price": row["price"],
         "image": row["image"],
         "is_hit": bool(row["is_hit"]),
+        "stock": dict(db.execute("SELECT size, available FROM stock WHERE product_id=?", (row["id"],))),
         "sizes": [size[0] for size in json.loads(row["size_chart"])["rows"]],
     }
 
@@ -83,7 +84,7 @@ def product_card(row):
 @app.get("/api/products")
 def list_products(db=Depends(get_db)):
     rows = db.execute("SELECT * FROM products ORDER BY id").fetchall()
-    return [product_card(row) for row in rows]
+    return [product_card(row, db) for row in rows]
 
 
 @app.get("/api/products/{slug}")
@@ -91,7 +92,7 @@ def get_product(slug: str, db=Depends(get_db)):
     row = db.execute("SELECT * FROM products WHERE slug = ?", (slug,)).fetchone()
     if row is None:
         raise HTTPException(status_code=404, detail="Товар не найден")
-    product = product_card(row)
+    product = product_card(row, db)
     product.update(
         {
             "old_price": row["old_price"],
@@ -146,7 +147,7 @@ def me(user=Depends(current_user)):
 def my_orders(user=Depends(current_user), db=Depends(get_db)):
     orders = db.execute(
         """
-        SELECT id, recipient, address, payment, total, created_at
+        SELECT id, status, recipient, address, payment, total, created_at
         FROM orders WHERE user_id = ? ORDER BY id DESC
         """,
         (user["id"],),
@@ -168,37 +169,114 @@ def my_orders(user=Depends(current_user), db=Depends(get_db)):
     return result
 
 
+def merge_items(items):
+    quantities = {}
+    for item in items:
+        key = (item.product_id, item.size)
+        quantities[key] = quantities.get(key, 0) + item.quantity
+        if quantities[key] > 10:
+            raise HTTPException(400, "Не более 10 единиц одного товара и размера")
+    return quantities
+
+
+def checked_rows(db, items):
+    rows = []
+    for (product_id, size), quantity in merge_items(items).items():
+        product = db.execute("SELECT * FROM products WHERE id = ?", (product_id,)).fetchone()
+        if product is None:
+            raise HTTPException(404, "Товар не найден")
+        if product["price"] is None:
+            raise HTTPException(400, f"{product['name']}: цена по запросу, товар нельзя заказать")
+        if size not in [row[0] for row in json.loads(product["size_chart"])["rows"]]:
+            raise HTTPException(400, f"{product['name']}: нет размера {size}")
+        stock = db.execute("SELECT available FROM stock WHERE product_id=? AND size=?", (product_id, size)).fetchone()
+        available = stock["available"] if stock else 0
+        if quantity > available:
+            raise HTTPException(409, f"{product['name']} ({size}): в наличии {available} шт.")
+        rows.append((product_id, size, quantity, product["price"]))
+    return rows
+
+
+@app.get("/api/cart")
+def get_cart(user=Depends(current_user), db=Depends(get_db)):
+    rows = db.execute(
+        "SELECT product_id, size, quantity FROM cart_items WHERE user_id=? ORDER BY rowid",
+        (user["id"],),
+    )
+    return {"owner": user["id"], "items": [dict(row) for row in rows]}
+
+
+@app.put("/api/cart")
+def replace_cart(data: CartIn, user=Depends(current_user), db=Depends(get_db)):
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        current = get_cart(user, db)
+        if data.owner != user["id"] or current["items"] != [item.model_dump() for item in data.previous]:
+            raise HTTPException(409, "Корзина изменилась. Обновите страницу.")
+        rows = checked_rows(db, data.items)
+        db.execute("DELETE FROM cart_items WHERE user_id=?", (user["id"],))
+        db.executemany(
+            "INSERT INTO cart_items VALUES (?, ?, ?, ?)",
+            [(user["id"], pid, size, qty) for pid, size, qty, _ in rows],
+        )
+        return get_cart(user, db)
+
+
+@app.get("/api/orders/{order_id}")
+def own_order(order_id: int, user=Depends(current_user), db=Depends(get_db)):
+    if not 0 < order_id < 2**63:
+        raise HTTPException(404, "Заказ не найден")
+    order = db.execute(
+        "SELECT id, status FROM orders WHERE id=? AND user_id=?", (order_id, user["id"])
+    ).fetchone()
+    if not order:
+        raise HTTPException(404, "Заказ не найден")
+    return dict(order)
+
+
+@app.post("/api/orders/{order_id}/cancel")
+def cancel_order(order_id: int, user=Depends(current_user), db=Depends(get_db)):
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        order = own_order(order_id, user, db)
+        if order["status"] != "new":
+            raise HTTPException(409, "Отменить можно только новый заказ")
+        db.execute("UPDATE orders SET status='cancelled' WHERE id=?", (order_id,))
+        for item in db.execute("SELECT * FROM order_items WHERE order_id=?", (order_id,)):
+            db.execute(
+                "UPDATE stock SET available=available+? WHERE product_id=? AND size=?",
+                (item["quantity"], item["product_id"], item["size"]),
+            )
+    return {"id": order_id, "status": "cancelled"}
+
+
 @app.post("/api/orders", status_code=201)
 def create_order(data: OrderIn, user=Depends(current_user), db=Depends(get_db)):
-    rows = []
-    total = 0
-    for item in data.items:
-        product = db.execute(
-            "SELECT id, name, price, size_chart FROM products WHERE id = ?", (item.product_id,)
-        ).fetchone()
-        if product is None:
-            raise HTTPException(status_code=404, detail="Товар не найден")
-        if product["price"] is None:
-            raise HTTPException(status_code=400, detail=f"{product['name']}: цена по запросу, товар нельзя заказать")
-        sizes = [size[0] for size in json.loads(product["size_chart"])["rows"]]
-        if item.size not in sizes:
-            raise HTTPException(status_code=400, detail=f"{product['name']}: нет размера {item.size}")
-        total += product["price"] * item.quantity
-        rows.append((product["id"], item.size, item.quantity, product["price"]))
-
-    cursor = db.execute(
-        """
-        INSERT INTO orders (user_id, recipient, phone, email, address, payment, total)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
-        """,
-        (user["id"], data.recipient.strip(), data.phone, data.email.lower(), data.address.strip(), data.payment, total),
-    )
-    order_id = cursor.lastrowid
-    db.executemany(
-        "INSERT INTO order_items (order_id, product_id, size, quantity, price) VALUES (?, ?, ?, ?, ?)",
-        [(order_id, *row) for row in rows],
-    )
-    db.commit()
+    with db:
+        if data.cart_owner is not None and data.cart_owner != user["id"]:
+            raise HTTPException(409, "Аккаунт изменился. Обновите страницу.")
+        # Блокируем запись до проверки остатков, чтобы два заказа не списали одну вещь.
+        db.execute("BEGIN IMMEDIATE")
+        rows = checked_rows(db, data.items)
+        total = sum(quantity * price for _, _, quantity, price in rows)
+        cursor = db.execute(
+            """
+            INSERT INTO orders (user_id, recipient, phone, email, address, payment, total, status)
+            VALUES (?, ?, ?, ?, ?, ?, ?, 'new')
+            """,
+            (user["id"], data.recipient.strip(), data.phone, user["email"], data.address.strip(), data.payment, total),
+        )
+        order_id = cursor.lastrowid
+        for pid, size, quantity, price in rows:
+            db.execute(
+                "INSERT INTO order_items (order_id, product_id, size, quantity, price) VALUES (?, ?, ?, ?, ?)",
+                (order_id, pid, size, quantity, price),
+            )
+            db.execute("UPDATE stock SET available=available-? WHERE product_id=? AND size=?", (quantity, pid, size))
+            db.execute(
+                "DELETE FROM cart_items WHERE user_id=? AND product_id=? AND size=? AND quantity=?",
+                (user["id"], pid, size, quantity),
+            )
     return {"id": order_id, "total": total}
 
 

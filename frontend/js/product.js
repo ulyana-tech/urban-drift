@@ -53,7 +53,10 @@ function renderSizes() {
     input.name = "size";
     input.value = size;
     input.className = "visually-hidden";
-    input.checked = size === defaultSize(product);
+    input.disabled = !product.stock[size];
+    input.checked = size === (product.stock[defaultSize(product)] ? defaultSize(product) :
+      product.sizes.find((value) => product.stock[value]));
+    input.addEventListener("change", updateSum);
     label.append(input, size);
     choices.append(label);
   }
@@ -164,14 +167,23 @@ function setupFinder() {
     match.classList.add("chart__selected");
     result.textContent = "Ваш размер: " + size;
     const input = document.querySelector('.choices input[value="' + CSS.escape(size) + '"]');
-    if (input) input.checked = true;
+    if (input && !input.disabled) {
+      input.checked = true;
+      updateSum();
+    } else result.textContent += " — нет в наличии";
   });
 }
 
 function updateSum() {
+  const selected = document.querySelector(".choices input:checked");
+  const available = selected ? product.stock[selected.value] : 0;
+  quantity = Math.min(quantity, Math.max(1, available));
+  document.getElementById("stock").textContent = available ? "В наличии: " + available + " шт." : "Нет в наличии";
+  document.getElementById("buy").disabled = !available;
+  document.getElementById("buy-error").textContent = "";
   document.getElementById("qty").textContent = quantity;
   document.getElementById("qty-minus").disabled = quantity <= 1;
-  document.getElementById("qty-plus").disabled = quantity >= MAX_QTY;
+  document.getElementById("qty-plus").disabled = quantity >= Math.min(MAX_QTY, available);
   if (product.price !== null) setPrice(document.querySelector(".purchase__sum"), product.price * quantity);
 }
 
@@ -184,14 +196,21 @@ function setupPurchase() {
     quantity = Math.min(MAX_QTY, quantity + 1);
     updateSum();
   });
-  document.getElementById("buy").addEventListener("click", () => {
+  document.getElementById("buy").addEventListener("click", async () => {
     const size = document.querySelector('.choices input[name="size"]:checked');
     if (!size) {
       document.getElementById("buy-error").textContent = "Выберите размер.";
       return;
     }
-    addToCart(product.id, size.value, quantity);
-    location.href = "cart.html";
+    const buy = document.getElementById("buy");
+    buy.disabled = true;
+    try {
+      await addToCart(product, size.value, quantity);
+      location.href = "cart.html";
+    } catch (error) {
+      document.getElementById("buy-error").textContent = error.message;
+      buy.disabled = false;
+    }
   });
   updateSum();
 }

@@ -905,3 +905,4 @@
 .purchase a[href="#size-guide"] {
   display: none;
 }
+.choices label:has(:disabled) { opacity: .45; text-decoration: line-through; cursor: default; }

@@ -34,28 +34,108 @@ function getCart() {
   }
 }
 
-function saveCart(cart) {
-  const result = [];
-  for (const item of cart) {
-    const same = result.find((line) => line.id === item.id && line.size === item.size);
-    if (same) same.qty = Math.min(MAX_QTY, same.qty + item.qty);
-    else result.push({ id: item.id, size: item.size, qty: item.qty });
+let serverCart = null;
+let cart = [];
+const NOTICE_KEY = "urban-cart-notices";
+
+function lineTotal(price, quantity) {
+  if (!Number.isFinite(price) || price < 0 || !Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    return null;
   }
-  try {
-    localStorage.setItem(CART_KEY, JSON.stringify(result));
-  } catch {}
-  updateCartCount();
+  return price * quantity;
+}
+
+function mergeCart(lines) {
+  const result = [];
+  for (const { id, size, qty } of lines) {
+    if (!Number.isInteger(qty) || qty < 1) return null;
+    const same = result.find((item) => item.id === id && item.size === size);
+    if (same) same.qty += qty;
+    else result.push({ id, size, qty });
+    if (qty > MAX_QTY || (same && same.qty > MAX_QTY)) return null;
+  }
   return result;
 }
 
-function addToCart(id, size, qty = 1) {
-  const cart = getCart();
-  cart.push({ id, size, qty });
-  saveCart(cart);
+async function saveCart(lines) {
+  const result = mergeCart(lines);
+  if (!result) throw new Error("Максимум 10 штук одного размера.");
+  if (result.length > 100) throw new Error("В корзине может быть до 100 позиций.");
+  for (const line of result) {
+    const product = cartProducts.find((item) => item.id === line.id);
+    const available = product?.stock[line.size] || 0;
+    if (line.qty > available) throw new Error("В наличии только " + available + " шт. этого размера.");
+  }
+  if (serverCart) {
+    serverCart = await api("/api/cart", {
+      method: "PUT",
+      body: {
+        owner: serverCart.owner,
+        previous: serverCart.items,
+        items: result.map(({ id, size, qty }) => ({ product_id: id, size, quantity: qty })),
+      },
+    });
+  } else {
+    localStorage.setItem(CART_KEY, JSON.stringify(result));
+  }
+  cart = result;
+  updateCartCount();
+}
+
+let cartProducts = [];
+
+async function initializeCart() {
+  const guest = getCart();
+  try {
+    serverCart = await api("/api/cart");
+  } catch (error) {
+    if (error.status !== 401) throw error;
+  }
+  const saved = serverCart?.items.map((item) => ({
+    id: item.product_id, size: item.size, qty: item.quantity,
+  })) || [];
+  const original = [...saved, ...guest];
+  if (original.length) {
+    cartProducts = await api("/api/products");
+    const notices = [];
+    for (const item of original) {
+      const product = cartProducts.find((p) => p.id === item?.id);
+      const label = (product?.name || "Товар №" + item?.id) + " (" + item?.size + ")";
+      let reason = "";
+      if (!product) reason = "товара больше нет в каталоге";
+      else if (product.price === null) reason = "цена по запросу";
+      else if (!product.sizes.includes(item.size)) reason = "размер снят с продажи";
+      else if (!product.stock[item.size]) reason = "размер закончился";
+      else if (!Number.isInteger(item.qty) || item.qty < 1) reason = "неверное количество";
+      if (reason) {
+        notices.push(label + " — удалено, " + reason + ".");
+        continue;
+      }
+      const same = cart.find((line) => line.id === item.id && line.size === item.size);
+      const requested = (same?.qty || 0) + item.qty;
+      const qty = Math.min(requested, MAX_QTY, product.stock[item.size]);
+      if (qty < requested) notices.push(label + " — доступно " + qty + " из " + requested + " шт.");
+      if (same) same.qty = qty;
+      else cart.push({ id: item.id, size: item.size, qty });
+    }
+    if (JSON.stringify(cart) !== JSON.stringify(serverCart ? saved : guest)) await saveCart(cart);
+    if (serverCart && guest.length) localStorage.removeItem(CART_KEY);
+    if (notices.length) {
+      sessionStorage.setItem(NOTICE_KEY, [sessionStorage.getItem(NOTICE_KEY), ...notices].filter(Boolean).join(" "));
+    }
+  }
+  updateCartCount();
+}
+
+async function addToCart(product, size, qty = 1) {
+  await cartReady;
+  if (!cartProducts.length) cartProducts = [product];
+  else if (!cartProducts.some((p) => p.id === product.id)) cartProducts.push(product);
+  await saveCart([...cart, { id: product.id, size, qty }]);
 }
 
 function updateCartCount() {
-  const count = getCart().reduce((sum, item) => sum + item.qty, 0);
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
   for (const node of document.querySelectorAll(".cart-count")) node.textContent = count;
 }
 
@@ -111,9 +191,32 @@ function renderCards(container, products) {
       button.replaceWith(more);
     } else {
       button.setAttribute("aria-label", "В корзину — " + product.name);
-      button.addEventListener("click", () => {
-        addToCart(product.id, defaultSize(product));
-        location.href = "cart.html";
+      const select = document.createElement("select");
+      select.className = "product__size";
+      select.setAttribute("aria-label", "Размер — " + product.name);
+      select.add(new Option("Размер", ""));
+      for (const size of product.sizes) {
+        const available = product.stock[size] || 0;
+        const option = new Option(size + " · " + available + " шт.", size);
+        option.disabled = !available;
+        select.add(option);
+      }
+      button.before(select);
+      button.disabled = true;
+      if (!product.sizes.some((size) => product.stock[size])) {
+        select.disabled = true;
+        button.textContent = "НЕТ В НАЛИЧИИ";
+      }
+      select.addEventListener("change", () => { button.disabled = !select.value; });
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        try {
+          await addToCart(product, select.value);
+          location.href = "cart.html";
+        } catch (error) {
+          alert(error.message);
+          button.disabled = false;
+        }
       });
     }
     cards.push(card);
@@ -227,5 +330,18 @@ if (menu) {
 }
 
 fillStrips();
-updateCartCount();
-window.addEventListener("pageshow", updateCartCount);
+const cartReady = initializeCart();
+cartReady.catch((error) => {
+  if (!document.getElementById("basket-error")) showLoadErrorInHeader(error);
+});
+
+function showLoadErrorInHeader(error) {
+  const message = document.createElement("p");
+  message.className = "load-error";
+  message.textContent = error.message;
+  document.querySelector("main")?.prepend(message);
+}
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) location.reload();
+});

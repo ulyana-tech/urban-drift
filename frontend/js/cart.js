@@ -5,62 +5,54 @@
   const empty = document.querySelector(".empty");
   const list = document.querySelector(".lines__list");
   let lines;
-  try {
-    lines = await loadBasket();
-  } catch (error) {
-    showBasketError(error);
-    return;
+
+  async function change(next) {
+    body.inert = true;
+    try {
+      await saveCart(next);
+      lines = await loadBasket();
+    } catch (error) {
+      showBasketError(error);
+    } finally {
+      body.inert = false;
+      render();
+    }
   }
 
-  function save() {
-    saveCart(lines);
+  function render() {
+    list.replaceChildren();
+    for (const line of lines) {
+      const card = createLine(line);
+      const minus = card.querySelector(".stepper__minus");
+      const plus = card.querySelector(".stepper__plus");
+      const select = card.querySelector(".line__size");
+      const remove = card.querySelector(".line__remove");
+      const update = (patch) => change(lines.map((item) => item === line ? { ...line, ...patch } : item));
+      for (const size of line.product.sizes) {
+        if (line.product.stock[size]) select.add(new Option(size, size));
+      }
+      select.value = line.size;
+      select.setAttribute("aria-label", "Размер — " + line.product.name);
+      select.addEventListener("change", () => update({ size: select.value }));
+      minus.disabled = line.qty <= 1;
+      plus.disabled = line.qty >= Math.min(MAX_QTY, line.product.stock[line.size]);
+      minus.addEventListener("click", () => update({ qty: line.qty - 1 }));
+      plus.addEventListener("click", () => update({ qty: line.qty + 1 }));
+      remove.addEventListener("click", () => change(lines.filter((other) => other !== line)));
+      remove.setAttribute("aria-label", "Удалить — " + line.product.name);
+      list.append(card);
+      makeDropdown(select);
+    }
     showTotals(lines);
     body.hidden = lines.length === 0;
     empty.hidden = lines.length > 0;
+    updatePrices();
   }
 
-  for (const line of lines) {
-    const card = createLine(line);
-    const minus = card.querySelector(".stepper__minus");
-    const plus = card.querySelector(".stepper__plus");
-    const select = card.querySelector(".line__size");
-
-    function refresh() {
-      minus.disabled = line.qty <= 1;
-      plus.disabled = line.qty >= MAX_QTY;
-      updateLine(card, line);
-      save();
-    }
-
-    for (const size of line.product.sizes) select.add(new Option(size, size));
-    select.value = line.size;
-    select.setAttribute("aria-label", "Размер — " + line.product.name);
-    select.addEventListener("change", () => {
-      const twin = lines.find((other) => other !== line && other.id === line.id && other.size === select.value);
-      line.size = select.value;
-      save();
-      if (twin) location.reload();
-    });
-    minus.addEventListener("click", () => {
-      line.qty -= 1;
-      refresh();
-    });
-    plus.addEventListener("click", () => {
-      line.qty += 1;
-      refresh();
-    });
-    card.querySelector(".line__remove").addEventListener("click", () => {
-      lines = lines.filter((other) => other !== line);
-      card.remove();
-      save();
-    });
-    card.querySelector(".line__remove").setAttribute("aria-label", "Удалить — " + line.product.name);
-
-    list.append(card);
-    makeDropdown(select);
-    minus.disabled = line.qty <= 1;
-    plus.disabled = line.qty >= MAX_QTY;
+  try {
+    lines = await loadBasket();
+    render();
+  } catch (error) {
+    showBasketError(error);
   }
-  save();
-  updatePrices();
 })();

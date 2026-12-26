@@ -53,6 +53,10 @@ def seed():
     db = connect()
     try:
         seed_products(db)
+        # Начальный учебный остаток. При перезапуске не меняем существующие значения.
+        for product in db.execute("SELECT id, size_chart FROM products"):
+            for size, *_ in json.loads(product["size_chart"])["rows"]:
+                db.execute("INSERT OR IGNORE INTO stock VALUES (?, ?, ?)", (product["id"], size, 10))
         seed_demo_user(db)
         db.commit()
     finally:

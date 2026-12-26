@@ -27,5 +27,8 @@ def init_db():
     conn = connect()
     try:
         conn.executescript(schema)
+        if "status" not in {row["name"] for row in conn.execute("PRAGMA table_info(orders)")}:
+            conn.execute("ALTER TABLE orders ADD COLUMN status TEXT NOT NULL DEFAULT 'processing'")
+            conn.commit()
     finally:
         conn.close()
