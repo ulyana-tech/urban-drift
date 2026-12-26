@@ -160,10 +160,6 @@ function fillStrips() {
   }
 }
 
-function defaultSize(product) {
-  return product.sizes.includes("M") ? "M" : product.sizes[0];
-}
-
 function renderCards(container, products) {
   const template = document.getElementById("product-card");
   const cards = [];
@@ -182,6 +178,10 @@ function renderCards(container, products) {
     name.textContent = product.name;
     setPrice(card.querySelector(".product__price"), product.price);
     const button = card.querySelector(".product__button");
+    if (!button) {
+      cards.push(card);
+      continue;
+    }
     if (product.price === null) {
       const more = document.createElement("a");
       more.className = button.className;
@@ -197,8 +197,9 @@ function renderCards(container, products) {
       select.add(new Option("Размер", ""));
       for (const size of product.sizes) {
         const available = product.stock[size] || 0;
-        const option = new Option(size + " · " + available + " шт.", size);
+        const option = new Option(size, size);
         option.disabled = !available;
+        if (!available) option.dataset.hint = "Нет";
         select.add(option);
       }
       button.before(select);
@@ -207,6 +208,7 @@ function renderCards(container, products) {
         select.disabled = true;
         button.textContent = "НЕТ В НАЛИЧИИ";
       }
+      makeDropdown(select);
       select.addEventListener("change", () => { button.disabled = !select.value; });
       button.addEventListener("click", async () => {
         button.disabled = true;
@@ -237,6 +239,7 @@ function makeDropdown(select) {
   box.className = "dropdown";
   const button = document.createElement("button");
   button.type = "button";
+  button.disabled = select.disabled;
   button.className = "dropdown__button " + select.className;
   button.setAttribute("aria-haspopup", "listbox");
   button.setAttribute("aria-expanded", "false");
@@ -258,12 +261,18 @@ function makeDropdown(select) {
       hint.textContent = option.dataset.hint;
       item.append(hint);
     }
-    item.addEventListener("click", () => choose(option.value));
+    if (option.disabled) item.setAttribute("aria-disabled", "true");
+    else item.addEventListener("click", () => choose(option.value));
     list.append(item);
   }
 
   function open() {
     list.hidden = false;
+    if (select.classList.contains("product__size")) {
+      const rect = button.getBoundingClientRect();
+      list.classList.toggle("dropdown__list--above",
+        rect.bottom + list.offsetHeight + 8 > window.innerHeight && rect.top > list.offsetHeight + 8);
+    }
     button.setAttribute("aria-expanded", "true");
     const current = list.querySelector('[aria-selected="true"]') || list.firstElementChild;
     current.focus();
@@ -285,11 +294,13 @@ function makeDropdown(select) {
 
   button.addEventListener("click", () => (list.hidden ? open() : close()));
   list.addEventListener("keydown", (event) => {
-    const items = Array.from(list.children);
+    const items = Array.from(list.children).filter((item) => !item.hasAttribute("aria-disabled"));
     const index = items.indexOf(document.activeElement);
     if (event.key === "ArrowDown") items[Math.min(index + 1, items.length - 1)].focus();
     else if (event.key === "ArrowUp") items[Math.max(index - 1, 0)].focus();
-    else if (event.key === "Enter" || event.key === " ") choose(items[index].dataset.value);
+    else if (event.key === "Enter" || event.key === " ") {
+      if (index >= 0) choose(items[index].dataset.value);
+    }
     else if (event.key === "Escape" || event.key === "Tab") {
       close();
       button.focus();

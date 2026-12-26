@@ -509,3 +509,13 @@
   left: 0;
   right: auto;
 }
+
+.empty .load-error {
+  max-width: 52ch;
+  padding: 0;
+  background: transparent;
+  color: #ff9aa9;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.basket > .load-error:not([hidden]) { margin-bottom: 20px; }

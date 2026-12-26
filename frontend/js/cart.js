@@ -46,6 +46,9 @@
     showTotals(lines);
     body.hidden = lines.length === 0;
     empty.hidden = lines.length > 0;
+    const notice = document.getElementById("basket-error");
+    if (!empty.hidden && !notice.hidden) empty.querySelector("h2").after(notice);
+    else body.before(notice);
     updatePrices();
   }
 

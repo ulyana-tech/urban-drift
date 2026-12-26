@@ -54,8 +54,6 @@ function renderSizes() {
     input.value = size;
     input.className = "visually-hidden";
     input.disabled = !product.stock[size];
-    input.checked = size === (product.stock[defaultSize(product)] ? defaultSize(product) :
-      product.sizes.find((value) => product.stock[value]));
     input.addEventListener("change", updateSum);
     label.append(input, size);
     choices.append(label);
@@ -178,7 +176,10 @@ function updateSum() {
   const selected = document.querySelector(".choices input:checked");
   const available = selected ? product.stock[selected.value] : 0;
   quantity = Math.min(quantity, Math.max(1, available));
-  document.getElementById("stock").textContent = available ? "В наличии: " + available + " шт." : "Нет в наличии";
+  const stock = document.getElementById("stock");
+  const inStock = product.sizes.some((size) => product.stock[size]);
+  stock.textContent = selected ? "В наличии: " + available + " шт." :
+    (inStock ? "" : "Нет в наличии");
   document.getElementById("buy").disabled = !available;
   document.getElementById("buy-error").textContent = "";
   document.getElementById("qty").textContent = quantity;
