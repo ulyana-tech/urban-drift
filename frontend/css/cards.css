@@ -180,20 +180,3 @@
     font-size: 13px;
   }
 }
-
-.product__size {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  min-width: 0;
-  min-height: 38px;
-  margin: 4px 0 10px;
-  padding: 0 10px;
-  border: 1px solid #737680;
-  border-radius: 14px;
-  background: #1c1f25;
-  color: white;
-  font: 600 14px Onest, sans-serif;
-  cursor: pointer;
-}
-.product__button:disabled { opacity: .58; cursor: default; }

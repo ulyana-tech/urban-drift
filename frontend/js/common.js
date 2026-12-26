@@ -160,10 +160,6 @@ function fillStrips() {
   }
 }
 
-function defaultSize(product) {
-  return product.sizes.includes("M") ? "M" : product.sizes[0];
-}
-
 function renderCards(container, products) {
   const template = document.getElementById("product-card");
   const cards = [];
@@ -182,42 +178,11 @@ function renderCards(container, products) {
     name.textContent = product.name;
     setPrice(card.querySelector(".product__price"), product.price);
     const button = card.querySelector(".product__button");
-    if (product.price === null) {
-      const more = document.createElement("a");
-      more.className = button.className;
-      more.href = link;
-      more.textContent = "ПОДРОБНЕЕ";
-      more.setAttribute("aria-label", "Подробнее — " + product.name);
-      button.replaceWith(more);
-    } else {
-      button.setAttribute("aria-label", "В корзину — " + product.name);
-      const select = document.createElement("select");
-      select.className = "product__size";
-      select.setAttribute("aria-label", "Размер — " + product.name);
-      select.add(new Option("Размер", ""));
-      for (const size of product.sizes) {
-        const available = product.stock[size] || 0;
-        const option = new Option(size + " · " + available + " шт.", size);
-        option.disabled = !available;
-        select.add(option);
-      }
-      button.before(select);
-      button.disabled = true;
-      if (!product.sizes.some((size) => product.stock[size])) {
-        select.disabled = true;
-        button.textContent = "НЕТ В НАЛИЧИИ";
-      }
-      select.addEventListener("change", () => { button.disabled = !select.value; });
-      button.addEventListener("click", async () => {
-        button.disabled = true;
-        try {
-          await addToCart(product, select.value);
-          location.href = "cart.html";
-        } catch (error) {
-          alert(error.message);
-          button.disabled = false;
-        }
-      });
+    if (button) {
+      const canChoose = product.price !== null && product.sizes.some((size) => product.stock[size]);
+      button.href = link;
+      button.textContent = canChoose ? "ВЫБРАТЬ РАЗМЕР" : "ПОДРОБНЕЕ";
+      button.setAttribute("aria-label", (canChoose ? "Выбрать размер — " : "Подробнее — ") + product.name);
     }
     cards.push(card);
   }

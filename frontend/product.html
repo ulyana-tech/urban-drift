@@ -57,7 +57,7 @@
           <section class="purchase">
             <p class="purchase__collection">STREET COLLECTION №03</p>
             <h1 class="purchase__title"></h1>
-            <div class="price"><strong id="price"></strong><del id="old-price" hidden></del><span id="stock">В НАЛИЧИИ</span></div>
+            <div class="price"><strong id="price"></strong><del id="old-price" hidden></del></div>
             <div class="specs">
               <div class="specs__row" id="quantity">
                 Количество
@@ -72,6 +72,7 @@
               <div class="specs__row specs__row--size">
                 Размер
                 <div aria-label="Размер" class="choices" role="radiogroup"></div>
+                <small class="specs__stock" id="stock" role="status"></small>
               </div>
               <div class="specs__row specs__row--fabric"><span id="spec-1"></span> <b id="spec-1-value"></b></div>
               <div class="specs__row"><span id="spec-2"></span> <b id="spec-2-value"></b></div>
@@ -138,7 +139,6 @@
               <span class="product__tag"></span>
               <h3 class="product__name"><a class="product__link"></a></h3>
               <strong class="product__price"></strong>
-              <button class="product__button button mobile" type="button">В КОРЗИНУ</button>
             </article>
           </template>
         </section>
